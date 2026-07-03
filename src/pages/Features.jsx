@@ -526,7 +526,7 @@ export default function Features() {
                   rel="noopener noreferrer"
                   className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl transition-all duration-200 items-center justify-center"
                 >
-                  Get started
+                  Get Started
                 </a>
           </div>
         </div>
