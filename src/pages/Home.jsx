@@ -521,7 +521,7 @@ export default function Home() {
           </div>
           <div className="flex-shrink-0">
             <a
-              href="https://tasksetu.app/register"
+              href="https://tasksetu.app/login"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl hover:translate-y-[-1px] transition-all duration-200"
