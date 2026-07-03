@@ -289,12 +289,14 @@ export default function Features() {
                 choose.
               </p>
               <div className="flex flex-wrap gap-4 pt-2 justify-start">
-                <button
-                  onClick={() => setIsOpen(true)}
+                <a
+                  href="https://tasksetu.app/register"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl transition-all duration-200 items-center justify-center"
                 >
                   Get started
-                </button>
+                </a>
                 <button
                   onClick={() => handleScrollToSection("feature-list")}
                   className="inline-flex h-8 px-4 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-sm shadow-sm transition-all duration-200 items-center justify-center"
@@ -518,12 +520,14 @@ export default function Features() {
             </p>
           </div>
           <div className="flex-shrink-0">
-            <button
-              onClick={() => setIsOpen(true)}
-              className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl hover:translate-y-[-1px] transition-all duration-200"
-            >
-              Request early access
-            </button>
+             <a
+                  href="https://tasksetu.app/register"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl transition-all duration-200 items-center justify-center"
+                >
+                  Get started
+                </a>
           </div>
         </div>
       </section>
@@ -533,7 +537,7 @@ export default function Features() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
           <div className="bg-white rounded-sm p-8 max-w-md w-full shadow-2xl border border-slate-100 space-y-6 relative border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={() => setIsModalOpen(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold p-1"
             >
               ×
@@ -548,13 +552,13 @@ export default function Features() {
             <div className="flex gap-3 pt-2">
               <Link
                 to="/contact"
-                onClick={() => setIsOpen(false)}
+                onClick={() => setIsModalOpen(false)}
                 className="flex-grow inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-sm"
               >
                 Request early access
               </Link>
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={() => setIsModalOpen(false)}
                 className="inline-flex h-8 px-4 text-xs font-bold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-sm items-center justify-center"
               >
                 Maybe later
