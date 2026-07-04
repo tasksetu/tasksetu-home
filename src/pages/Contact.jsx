@@ -218,7 +218,7 @@ export default function Contact() {
             Send your question, support request, demo enquiry, or feedback to TaskSetu. We will review it and respond with the next best step.
           </p>
 
-          <div className="flex justify-start gap-4 pt-2">
+          <div className="flex justify-center gap-4 pt-2">
             <a
               href="mailto:support@tasksetu.com"
               className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl transition-all"

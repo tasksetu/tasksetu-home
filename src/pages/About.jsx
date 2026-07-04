@@ -344,13 +344,13 @@ export default function About() {
           <h2 className="font-outfit text-2xl sm:text-3xl font-bold text-slate-900 max-w-2xl mx-auto leading-tight">
             Ready to bring clarity to your daily work?
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             Whether you manage your own tasks or coordinate a team, TaskSetu
             helps you capture work, assign ownership, and track follow-ups
             before they fall through the cracks.
           </p>
 
-          <div className="flex flex-wrap justify-start gap-4 pt-2">
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
             <a
               href="https://tasksetu.app/register"
               target="_blank"
