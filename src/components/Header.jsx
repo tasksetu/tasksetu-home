@@ -13,7 +13,7 @@ export default function Header() {
     { 
       name: "Insight", 
       dropdown: [
-        { name: "The Psychology of Work", path: "/insight" },
+        { name: "The Psychology of Work", path: "/insight/thepsychologyofwork" },
         // { name: "Productivity Guides", path: "#" },
         // { name: "Templates", path: "#" },
         // { name: "Success Stories (future)", path: "#" },

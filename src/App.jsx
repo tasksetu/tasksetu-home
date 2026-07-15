@@ -38,6 +38,7 @@ export default function App() {
           <Route path="/features" element={<Features />} />
           <Route path="/usecases" element={<Usecases />} />
           <Route path="/insight" element={<Insight />} />
+          <Route path="/insight/thepsychologyofwork" element={<Insight />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/pricing" element={<Pricing />} />
