@@ -46,7 +46,7 @@ export default function Insight() {
             <div className="lg:col-span-5 relative hidden lg:block">
               <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500 to-teal-400 rounded-2xl blur-lg opacity-20 -z-10" />
               <div className="relative rounded-xl overflow-hidden shadow-2xl border border-slate-100/50">
-                <img src="/assets/insightImage.jpeg" alt="Work psychology visualization" className="w-full h-auto object-cover transform hover:scale-[1.02] transition-transform duration-500" />
+                <img src="/assets/insightImage.jpeg" alt="Work psychology visualization" className="w-full h-auto object-cover" />
               </div>
             </div>
           </div>
