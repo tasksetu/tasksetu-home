@@ -3,18 +3,29 @@ import { Link, useLocation } from "react-router-dom";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
   const location = useLocation();
 
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Features", path: "/features" },
     { name: "Use cases", path: "/usecases" },
+    { 
+      name: "Insight", 
+      dropdown: [
+        { name: "The Psychology of Work", path: "/insight" },
+        // { name: "Productivity Guides", path: "#" },
+        // { name: "Templates", path: "#" },
+        // { name: "Success Stories (future)", path: "#" },
+      ] 
+    },
     { name: "Pricing", path: "/pricing" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];
 
   const isActive = (path) => {
+    if (!path || path === "#") return false;
     if (path === "/") {
       return location.pathname === "/";
     }
@@ -44,17 +55,51 @@ export default function Header() {
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-1.5">
             {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all duration-200 ${
-                  isActive(link.path)
-                    ? "bg-indigo-50 text-indigo-600"
-                    : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
-                }`}
-              >
-                {link.name}
-              </Link>
+              link.dropdown ? (
+                <div 
+                  key={link.name} 
+                  className="relative"
+                  onMouseEnter={() => setActiveDropdown(link.name)}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <button
+                    className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all duration-200 flex items-center gap-1 cursor-default ${
+                      activeDropdown === link.name ? "text-indigo-600 bg-slate-50" : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    {link.name}
+                    <svg className={`w-4 h-4 transition-colors ${activeDropdown === link.name ? "text-indigo-600" : "text-slate-400"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  <div className={`absolute left-0 mt-0 pt-2 w-56 transition-all duration-200 ease-in-out z-50 transform origin-top ${activeDropdown === link.name ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-1"}`}>
+                    <div className="bg-white border border-slate-100 rounded-sm shadow-lg py-2">
+                      {link.dropdown.map((sublink) => (
+                        <Link
+                          key={sublink.name}
+                          to={sublink.path}
+                          onClick={() => setActiveDropdown(null)}
+                          className="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50 transition-colors"
+                        >
+                          {sublink.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all duration-200 ${
+                    isActive(link.path)
+                      ? "bg-indigo-50 text-indigo-600"
+                      : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )
             ))}
           </div>
 
@@ -130,18 +175,42 @@ export default function Header() {
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                className={`block h-8 px-3 rounded-sm text-base font-semibold ${
-                  isActive(link.path)
-                    ? "bg-indigo-50 text-indigo-600"
-                    : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
-                }`}
-              >
-                {link.name}
-              </Link>
+              link.dropdown ? (
+                <div key={link.name} className="space-y-1 mb-2">
+                  <div className="block px-3 py-2 text-base font-semibold text-slate-900">
+                    {link.name}
+                  </div>
+                  <div className="pl-4 space-y-1 border-l-2 border-slate-100 ml-3">
+                    {link.dropdown.map((sublink) => (
+                      <Link
+                        key={sublink.name}
+                        to={sublink.path}
+                        onClick={() => setIsOpen(false)}
+                        className={`block py-2 px-3 rounded-sm text-sm font-medium ${
+                          isActive(sublink.path)
+                            ? "bg-indigo-50 text-indigo-600"
+                            : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
+                        }`}
+                      >
+                        {sublink.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`block h-8 px-3 rounded-sm text-base font-semibold ${
+                    isActive(link.path)
+                      ? "bg-indigo-50 text-indigo-600"
+                      : "text-slate-600 hover:text-indigo-600 hover:bg-slate-50"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )
             ))}
             <a
               href="https://tasksetu.app/login"
