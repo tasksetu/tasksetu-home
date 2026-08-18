@@ -86,11 +86,11 @@ export default function Home() {
                   <span className="ml-2 font-bold">Dashboard</span>
                 </div>
                 {/* Screenshot Frame */}
-                <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-slate-950">
+                <div className="relative overflow-hidden rounded-sm bg-slate-950 min-h-[250px]">
                   <img
                     src="/assets/tasksetu-dashboard.png"
                     alt="Tasksetu dashboard showing execution tiles, notifications, and task follow-ups"
-                    className="w-full h-full object-contain object-center p-1.5"
+                    className="w-full h-auto block"
                     onError={(e) => {
                       e.target.style.display = "none";
                       e.target.nextSibling.style.display = "flex";

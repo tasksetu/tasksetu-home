@@ -357,11 +357,11 @@ export default function Features() {
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span className="ml-2 font-bold">Dashboard</span>
                 </div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-slate-950">
+                <div className="relative overflow-hidden rounded-sm bg-slate-950 min-h-[250px]">
                   <img
                     src="/assets/tasksetu-dashboard.png"
                     alt="Tasksetu Dashboard"
-                    className="w-full h-full object-contain object-center p-1.5"
+                    className="w-full h-auto block"
                     onError={(e) => {
                       e.target.style.display = "none";
                       e.target.nextSibling.style.display = "flex";
