@@ -26,7 +26,7 @@ export default function Pricing() {
       label: "For professionals",
       labelColor: "bg-indigo-50 border-indigo-100 text-indigo-700",
       desc: "For focused professionals who need better control over recurring work and follow-ups.",
-      price: "INR 199",
+      price: "INR 299",
       period: "/user/month",
       subtext: "Best for individual professionals and light team usage",
       features: [
@@ -45,7 +45,7 @@ export default function Pricing() {
       label: "Popular for teams",
       labelColor: "bg-amber-50 border-amber-100 text-amber-700",
       desc: "For small teams that need shared execution, ownership, approvals, and team visibility.",
-      price: "INR 399",
+      price: "INR 499",
       period: "/user/month",
       subtext: "Best for managers, small teams, and growing operations",
       features: [
@@ -64,7 +64,7 @@ export default function Pricing() {
       label: "For growing companies",
       labelColor: "bg-purple-50 border-purple-100 text-purple-700",
       desc: "For growing companies that need stronger controls, permissions, reporting, and support.",
-      price: "INR 599",
+      price: "INR 699",
       period: "/user/month",
       subtext: "Best for larger teams and organization-level execution",
       features: [
@@ -87,7 +87,7 @@ export default function Pricing() {
     },
     {
       q: "What is the price of the paid plans?",
-      a: "Plan is INR 199 per user/month, Execute is INR 399 per user/month, and Optimize is INR 599 per user/month.",
+      a: "Plan is INR 299 per user/month, Execute is INR 499 per user/month, and Optimize is INR 699 per user/month.",
     },
     {
       q: "Which plan is best for a small team?",
