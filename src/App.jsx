@@ -8,6 +8,7 @@ import Usecases from './pages/Usecases';
 import Insight from './pages/Insight';
 import InsightArticle1 from './pages/InsightArticle1';
 import InsightArticle2 from './pages/InsightArticle2';
+import InsightArticle3 from './pages/InsightArticle3';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Pricing from './pages/Pricing';
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/insight/thepsychologyofwork" element={<Insight />} />
           <Route path="/insight/thepsychologyofwork/not-bad-at-managing-work" element={<InsightArticle1 />} />
           <Route path="/insight/thepsychologyofwork/deciding-where-to-begin" element={<InsightArticle2 />} />
+          <Route path="/insight/thepsychologyofwork/ill-do-it-later" element={<InsightArticle3 />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/pricing" element={<Pricing />} />

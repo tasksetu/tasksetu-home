@@ -91,6 +91,26 @@ export default function Insight() {
               </article>
             </Link>
 
+            {/* Article Card 3 */}
+            <Link to="/insight/thepsychologyofwork/ill-do-it-later" className="block group">
+              <article className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 group-hover:border-l-teal-500 group-hover:shadow-md transition-all duration-300 h-full flex flex-col">
+                <div className="space-y-4">
+                  <h2 className="font-outfit text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    The Psychology of{" "}
+                    <span className="text-indigo-600 group-hover:text-teal-600 transition-colors">
+                      “I’ll Do It Later.”
+                    </span>
+                  </h2>
+                  <p className="text-slate-600 leading-relaxed text-base line-clamp-3">
+                    “I’ll do it later.” You say it when an email needs a reply. I’ll send the document after lunch. I’ll call the client in an hour. Nothing seems wrong with the decision. But then later becomes tomorrow, tomorrow becomes next week...
+                  </p>
+                  <div className="pt-4 flex items-center text-sm font-bold text-indigo-600 group-hover:text-teal-600 transition-colors">
+                    Read article &rarr;
+                  </div>
+                </div>
+              </article>
+            </Link>
+
           </div>
           
           {/* Sidebar / About */}
