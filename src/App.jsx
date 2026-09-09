@@ -5,6 +5,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Features from './pages/Features';
 import Usecases from './pages/Usecases';
+import UsecaseStopManagingScatteredTasks from './pages/UsecaseStopManagingScatteredTasks';
 import Insight from './pages/Insight';
 import InsightArticle1 from './pages/InsightArticle1';
 import InsightArticle2 from './pages/InsightArticle2';
@@ -40,6 +41,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/features" element={<Features />} />
           <Route path="/usecases" element={<Usecases />} />
+          <Route path="/usecases/stop-managing-tasks-across-email-whatsapp-excel-notes" element={<UsecaseStopManagingScatteredTasks />} />
+          <Route path="/usecases/stop-scattered-tasks" element={<UsecaseStopManagingScatteredTasks />} />
           <Route path="/insight" element={<Insight />} />
           <Route path="/insight/thepsychologyofwork" element={<Insight />} />
           <Route path="/insight/thepsychologyofwork/not-bad-at-managing-work" element={<InsightArticle1 />} />

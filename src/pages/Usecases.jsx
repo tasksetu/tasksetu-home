@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Usecases() {
+  const [activeChannel, setActiveChannel] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
   const scenarios = [
     {
       label: "Quick task capture",
@@ -199,6 +201,178 @@ export default function Usecases() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Dynamic Featured Guide Section: How to Stop Managing Tasks Across Email, WhatsApp, Excel and Notes */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white border border-indigo-100/70 rounded-sm shadow-sm border-l-4 border-l-indigo-600 p-8 lg:p-12 space-y-10">
+          
+          {/* Section Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-100">
+            <div className="max-w-3xl space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider rounded-sm border border-indigo-100">
+                  Featured Use Case Guide
+                </span>
+                <span className="inline-flex px-3 py-1 bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-wider rounded-sm border border-teal-100">
+                  Task Consolidation
+                </span>
+              </div>
+              <h2 className="font-outfit text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                How to Stop Managing Tasks Across{" "}
+                <span className="text-indigo-600">
+                  Email, WhatsApp, Excel and Notes
+                </span>
+              </h2>
+              <p className="text-slate-600 text-base sm:text-lg">
+                Consolidate your personal and team tasks in one central place with Tasksetu.
+              </p>
+            </div>
+            
+            <div className="flex-shrink-0">
+              <Link
+                to="/usecases/stop-managing-tasks-across-email-whatsapp-excel-notes"
+                className="inline-flex items-center gap-2 h-9 px-5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-sm hover:shadow-md transition-all"
+              >
+                <span>Read Full Deep-Dive Guide</span>
+                <span>&rarr;</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Interactive Channel Explorer */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 className="font-outfit text-xl font-bold text-slate-900">
+                1. The Problem: Where Work Arrives vs. How Tasksetu Consolidates It
+              </h3>
+              <span className="text-xs text-slate-500">Click each channel below to preview transformation:</span>
+            </div>
+
+            {/* Channel Tabs */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              {[
+                { id: 0, icon: "📧", label: "Email", orig: "“Please review the proposal and send your comments.”", task: "Review proposal & send feedback", owner: "Rahul", priority: "High", due: "Today, 5 PM" },
+                { id: 1, icon: "💬", label: "WhatsApp", orig: "“Can you follow up with the client tomorrow?”", task: "Follow up with ABC Client", owner: "Priya", priority: "Medium", due: "Tomorrow, 11 AM" },
+                { id: 2, icon: "🗣️", label: "Meetings", orig: "“Let's prepare the presentation before Friday.”", task: "Prepare Q3 deck presentation", owner: "Amit", priority: "High", due: "Friday, 2 PM" },
+                { id: 3, icon: "📞", label: "Phone Calls", orig: "“Please get the quotation from the vendor.”", task: "Request vendor quotation", owner: "Neha", priority: "Medium", due: "Today, 3 PM" },
+                { id: 4, icon: "📝", label: "Notes", orig: "“Renew the software subscription.”", task: "Renew CRM subscription", owner: "Self", priority: "High", due: "Sep 15" },
+                { id: 5, icon: "📊", label: "Excel Sheets", orig: "Manual list of pending activities.", task: "Automated recurring pipeline", owner: "Team", priority: "Recurring", due: "Weekly" }
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveChannel(item.id)}
+                  className={`p-3 rounded-sm border text-left transition-all ${
+                    activeChannel === item.id
+                      ? "bg-indigo-50/80 border-indigo-500 text-indigo-900 shadow-xs ring-1 ring-indigo-500"
+                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  <div className="text-lg mb-1">{item.icon}</div>
+                  <div className="text-xs font-bold">{item.label}</div>
+                </button>
+              ))}
+            </div>
+
+            {/* Dynamic Active Channel Transformation Card */}
+            {[
+              { id: 0, icon: "📧", label: "Email", orig: "“Please review the proposal and send your comments.”", task: "Review proposal & send feedback", owner: "Rahul (Sales Lead)", priority: "High", due: "Today, 5 PM" },
+              { id: 1, icon: "💬", label: "WhatsApp", orig: "“Can you follow up with the client tomorrow?”", task: "Follow up with ABC Client on quotation", owner: "Priya (Account Exec)", priority: "Medium", due: "Tomorrow, 11 AM" },
+              { id: 2, icon: "🗣️", label: "Meetings", orig: "“Let's prepare the presentation before Friday.”", task: "Prepare Q3 client deck & slides", owner: "Amit (Product)", priority: "High", due: "Friday, 2 PM" },
+              { id: 3, icon: "📞", label: "Phone Calls", orig: "“Please get the quotation from the vendor.”", task: "Request & compare vendor quotations", owner: "Neha (Procurement)", priority: "Medium", due: "Today, 3 PM" },
+              { id: 4, icon: "📝", label: "Notes", orig: "“Renew the software subscription.”", task: "Renew Cloud & CRM subscriptions", owner: "Self", priority: "High", due: "Sep 15" },
+              { id: 5, icon: "📊", label: "Excel Sheets", orig: "A manual list of pending activities updated sporadically.", task: "Automated trackable team workflow with reminders", owner: "Entire Team", priority: "Tracked", due: "Continuous" }
+            ].map((item) => (
+              item.id === activeChannel && (
+                <div key={item.id} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-slate-50/80 border border-slate-200 rounded-sm">
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold text-red-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <span>❌</span> Raw, Scattered Input ({item.label})
+                    </span>
+                    <div className="p-4 bg-white border border-red-100 rounded-sm text-sm text-slate-800 italic">
+                      {item.orig}
+                    </div>
+                    <p className="text-xs text-slate-500">Easily buried under new messages or forgotten in memory.</p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold text-teal-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <span>✓</span> Tasksetu Structured Task
+                    </span>
+                    <div className="p-4 bg-white border-2 border-teal-500 rounded-sm shadow-xs space-y-1.5 text-xs text-slate-800">
+                      <p><strong className="text-slate-900">Task:</strong> {item.task}</p>
+                      <p><strong className="text-slate-900">Owner:</strong> {item.owner}</p>
+                      <div className="flex items-center gap-3 pt-1">
+                        <span><strong className="text-slate-900">Priority:</strong> <span className="text-red-600 font-bold">{item.priority}</span></span>
+                        <span><strong className="text-slate-900">Due:</strong> {item.due}</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-teal-700 font-semibold">Trackable, accountable, visible on dashboard.</p>
+                  </div>
+                </div>
+              )
+            ))}
+          </div>
+
+          {/* 5-Step System Overview */}
+          <div className="space-y-6 pt-4 border-t border-slate-100">
+            <h3 className="font-outfit text-xl font-bold text-slate-900">
+              2. The 5-Step Consolidation System in Tasksetu
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {[
+                { num: "1", name: "Capture", sub: "Instant entry", desc: "Create tasks right when work arrives before it gets lost." },
+                { num: "2", name: "Add Structure", sub: "Clear context", desc: "Assign owners, deadlines, priority, and expectations." },
+                { num: "3", name: "Subtasks", sub: "Break it down", desc: "Turn multi-step projects into clear sequential checkpoints." },
+                { num: "4", name: "Personal & Team", sub: "Dual visibility", desc: "Keep 'My Tasks' and 'Team Tasks' harmonized in one place." },
+                { num: "5", name: "Focus & Alerts", sub: "Actionable views", desc: "Overdue, Today, Upcoming, and Recurring filter views." }
+              ].map((step, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200/80 rounded-sm space-y-2 hover:border-indigo-300 transition-colors">
+                  <div className="flex items-center justify-between">
+                    <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center font-outfit">
+                      {step.num}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">
+                      {step.sub}
+                    </span>
+                  </div>
+                  <h4 className="font-outfit font-bold text-slate-900 text-sm">{step.name}</h4>
+                  <p className="text-slate-600 text-xs leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Comparison Flow Banner */}
+          <div className="p-6 bg-gradient-to-r from-indigo-50/80 via-teal-50/50 to-slate-50 border border-indigo-100 rounded-sm flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1 text-center md:text-left">
+              <h4 className="font-outfit text-lg font-bold text-slate-900">
+                Ready to stop searching for tasks across 5 different apps?
+              </h4>
+              <p className="text-sm text-slate-600">
+                Replace “I'll remember this” with “It's in Tasksetu.” Start for free today.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <a
+                href="https://tasksetu.app/register"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-sm transition-all"
+              >
+                Start Free
+              </a>
+              <Link
+                to="/usecases/stop-managing-tasks-across-email-whatsapp-excel-notes"
+                className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-indigo-700 bg-white hover:bg-slate-50 border border-indigo-200 rounded-sm shadow-xs transition-all"
+              >
+                Deep-Dive Guide &rarr;
+              </Link>
+            </div>
+          </div>
+
         </div>
       </section>
 
