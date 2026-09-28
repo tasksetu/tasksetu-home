@@ -254,17 +254,17 @@ export default function UsecaseStopManagingScatteredTasks() {
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">1</span>
-                    <h4 className="font-outfit text-xl font-bold text-slate-900">Capture</h4>
+                    <h4 className="font-outfit text-xl font-bold text-slate-900">Capture (Web & WhatsApp)</h4>
                   </div>
                   <p className="text-slate-700 text-sm leading-relaxed">
-                    Create a task the moment work comes to you — from an email, meeting, phone call, chat, verbal conversation, or your own to-do list.
+                    Create a task the moment work comes to you — send a WhatsApp text or voice note directly to TaskSetu, forward an email, note action items during a call, or use quick capture on web.
                   </p>
                   
                   {/* Interactive UI Mockup: Quick Task Capture */}
                   <div className="bg-white p-5 rounded-sm border border-indigo-100 shadow-sm space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Tasksetu Quick Capture</span>
-                      <span className="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">Instant entry</span>
+                      <span className="text-[11px] font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">Web & WhatsApp Sync</span>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input 
@@ -278,6 +278,7 @@ export default function UsecaseStopManagingScatteredTasks() {
                       </button>
                     </div>
                     <div className="flex flex-wrap gap-2 text-xs text-slate-500 pt-1">
+                      <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-semibold">💬 WhatsApp entry</span>
                       <span className="bg-slate-100 px-2 py-0.5 rounded">📅 Due Today</span>
                       <span className="bg-slate-100 px-2 py-0.5 rounded">⚡ High Priority</span>
                       <span className="bg-slate-100 px-2 py-0.5 rounded">👤 Assign to Rohit</span>
@@ -285,7 +286,7 @@ export default function UsecaseStopManagingScatteredTasks() {
                   </div>
 
                   <p className="text-slate-600 text-sm italic font-medium">
-                    You don't have to remember it. You don't have to leave it buried in a conversation. Capture it as a task.
+                    You don't have to remember it. You don't have to leave it buried in a conversation. Capture it into TaskSetu via chat or web.
                   </p>
                 </div>
 
@@ -293,10 +294,10 @@ export default function UsecaseStopManagingScatteredTasks() {
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">2</span>
-                    <h4 className="font-outfit text-xl font-bold text-slate-900">Add Structure</h4>
+                    <h4 className="font-outfit text-xl font-bold text-slate-900">Add Structure & Process Flows</h4>
                   </div>
                   <p className="text-slate-700 text-sm leading-relaxed">
-                    A task becomes much more useful when you know: What needs to be done? Who is responsible? When is it due? How important is it?
+                    A task becomes actionable when you know: What needs to be done? Who owns it? When is it due? For multi-step routines, map the pipeline with Process Builder to enforce standard operating procedures.
                   </p>
 
                   {/* Comparison Card: Unstructured vs Structured */}
@@ -326,10 +327,10 @@ export default function UsecaseStopManagingScatteredTasks() {
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">3</span>
-                    <h4 className="font-outfit text-xl font-bold text-slate-900">Break Larger Work Into Smaller Tasks</h4>
+                    <h4 className="font-outfit text-xl font-bold text-slate-900">Connected Task Bundler & Subtasks</h4>
                   </div>
                   <p className="text-slate-700 text-sm leading-relaxed">
-                    Some work cannot be completed in one step. Tasksetu lets you break larger work into subtasks, making it clear what needs to happen next.
+                    Some work cannot be completed in one step. With TaskSetu's Connected Task Bundler, you can bundle multiple task types and link subtasks with dependency relationships so downstream steps unlock automatically as work finishes.
                   </p>
 
                   {/* Interactive Subtask Screen Mockup */}
@@ -414,10 +415,10 @@ export default function UsecaseStopManagingScatteredTasks() {
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">5</span>
-                    <h4 className="font-outfit text-xl font-bold text-slate-900">Know What Needs Attention</h4>
+                    <h4 className="font-outfit text-xl font-bold text-slate-900">Know What Needs Attention (Dashboard & WhatsApp Inquiries)</h4>
                   </div>
                   <p className="text-slate-700 text-sm leading-relaxed">
-                    Having a list of tasks is useful. Knowing what needs attention right now is even more useful.
+                    Having a list of tasks is useful. Knowing what needs attention right now is even more useful. Check your live dashboard or simply ask TaskSetu on WhatsApp to inquire on your pending tasks and overdue deadlines without opening a browser.
                   </p>
 
                   {/* Interactive Status Filter Mockup */}

@@ -105,6 +105,32 @@ export default function Usecases() {
       ],
       help: "Start with personal task management and expand into team execution when needed. Add users, assign work, monitor progress, and build accountability without changing your work system.",
     },
+    {
+      label: "WhatsApp task capture & inquiries",
+      quote:
+        "“Work conversations happen on WhatsApp, but tasks get buried in long chat threads.”",
+      desc: "Clients, managers, and team members message on WhatsApp all day. Urgent commitments and voice notes quickly get pushed down by new conversations. Following up requires scrolling endlessly or repeatedly asking 'What is the status of that task?'",
+      examples: [
+        "A client sends order instructions on WhatsApp while you're traveling.",
+        "A manager drops an urgent task in a WhatsApp group that needs immediate tracking.",
+        "Team members wanting to check their daily assigned tasks right on WhatsApp.",
+        "Querying live task status and getting reminders without opening a browser.",
+      ],
+      help: "Connect WhatsApp directly to TaskSetu. Convert WhatsApp messages and voice notes into structured tasks with a quick message. Plus, use WhatsApp chat to query task status, check overdue follow-ups, and receive daily reminders without switching apps.",
+    },
+    {
+      label: "Process Builder & connected task bundles",
+      quote:
+        "“Multi-stage operations need connected subtasks and standardized stages, not loose to-do items.”",
+      desc: "Processes like client onboarding, procurement, order fulfillment, and audits involve multiple task types (regular tasks, milestone checks, manager approvals, and intake forms). When managed as isolated to-dos, steps get skipped, handoffs stall, and status visibility breaks down.",
+      examples: [
+        "Client onboarding bundle requiring documents, KYC form, manager approval, and account setup.",
+        "Procurement process where invoice approval unlocks purchase and dispatch subtasks.",
+        "Operational audits where connected subtasks across departments must finish sequentially.",
+        "Standard Operating Procedures (SOPs) where stage two triggers automatically when stage one completes.",
+      ],
+      help: "Use Process Builder to design visual, multi-stage workflows and Task Bundler to connect related task types into unified execution bundles. Subtasks stay interlinked with dependencies, ensuring disciplined handoffs and clear progression across the entire process.",
+    },
   ];
 
   return (
@@ -124,9 +150,9 @@ export default function Usecases() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 max-w-3xl leading-relaxed">
-              TaskSetu helps you capture every important action, convert it into
-              accountable work, and follow it through until completion — whether
-              you are managing only your own tasks or an entire team.
+              TaskSetu helps you capture every important action from WhatsApp and web,
+              design visual processes with Process Builder, bundle connected subtasks,
+              and follow work through until completion.
             </p>
             <div className="mt-8 flex flex-wrap justify-start gap-4">
               <a
@@ -323,11 +349,11 @@ export default function Usecases() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {[
-                { num: "1", name: "Capture", sub: "Instant entry", desc: "Create tasks right when work arrives before it gets lost." },
-                { num: "2", name: "Add Structure", sub: "Clear context", desc: "Assign owners, deadlines, priority, and expectations." },
-                { num: "3", name: "Subtasks", sub: "Break it down", desc: "Turn multi-step projects into clear sequential checkpoints." },
-                { num: "4", name: "Personal & Team", sub: "Dual visibility", desc: "Keep 'My Tasks' and 'Team Tasks' harmonized in one place." },
-                { num: "5", name: "Focus & Alerts", sub: "Actionable views", desc: "Overdue, Today, Upcoming, and Recurring filter views." }
+                { num: "1", name: "Capture & WhatsApp", sub: "Instant entry", desc: "Create tasks instantly from WhatsApp messages, voice notes, emails, or web." },
+                { num: "2", name: "Process Builder", sub: "Clear context", desc: "Design multi-stage SOPs with stage transitions and approval gates." },
+                { num: "3", name: "Connected Bundles", sub: "Linked subtasks", desc: "Bundle task types together with interconnected subtask dependencies." },
+                { num: "4", name: "Personal & Team", sub: "Dual visibility", desc: "Harmonize individual priorities and team accountability in one place." },
+                { num: "5", name: "Inquire & Alerts", sub: "Live updates", desc: "Query task status directly on WhatsApp, view overdue alerts and dashboards." }
               ].map((step, idx) => (
                 <div key={idx} className="p-4 bg-slate-50 border border-slate-200/80 rounded-sm space-y-2 hover:border-indigo-300 transition-colors">
                   <div className="flex items-center justify-between">

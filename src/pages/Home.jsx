@@ -23,8 +23,8 @@ export default function Home() {
               </h1>
               <p className="text-lg text-slate-600 leading-relaxed text-left">
                 Tasksetu helps individuals, managers, and growing teams capture
-                tasks, track follow-ups, manage approvals, collect structured
-                updates, and stay clear on what needs attention next.
+                tasks from WhatsApp or web, design visual workflows with Process Builder,
+                bundle connected subtasks, manage approvals, and track follow-through effortlessly.
               </p>
               <div className="flex flex-wrap gap-4 pt-2 justify-start">
                 <a
@@ -50,7 +50,7 @@ export default function Home() {
                     Capture fast
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Quick tasks from meetings, calls, chats, email, or your own
+                    Quick tasks from WhatsApp, meetings, calls, chats, email, or your own
                     thoughts.
                   </p>
                 </div>
@@ -59,16 +59,16 @@ export default function Home() {
                     Follow up
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Due dates, reminders, priorities, overdue work, and
-                    ownership in one place.
+                    Due dates, reminders, WhatsApp inquiries, priorities, overdue work, and
+                    ownership.
                   </p>
                 </div>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
                   <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Workflows
+                    Workflows & Bundles
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Subtasks, recurring tasks, approvals, forms, dashboards, and
+                    Process builder, connected task bundles, subtasks, approvals, and
                     reports.
                   </p>
                 </div>
@@ -125,11 +125,11 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
             <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-              Emails create action items
+              WhatsApp & emails create tasks
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Important requests often sit inside inboxes. Capture them as
-              trackable tasks instead of relying on memory or unread flags.
+              Important requests arrive in WhatsApp messages and inboxes. Capture them as
+              trackable tasks directly via WhatsApp integration or forward instead of letting them slip.
             </p>
           </div>
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -138,7 +138,7 @@ export default function Home() {
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
               Convert conversations into clear owners, dates, priorities,
-              subtasks, and reminders before the day moves on.
+              connected subtasks, and reminders before the day moves on.
             </p>
           </div>
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -146,9 +146,8 @@ export default function Home() {
               Teams need accountability
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Managers need visibility into pending work, overdue tasks,
-              approvals, and recurring responsibilities without chasing status
-              repeatedly.
+              Managers need visibility into Process Builder pipelines, connected task bundles,
+              overdue items, and approvals without chasing status repeatedly.
             </p>
           </div>
         </div>
@@ -180,9 +179,9 @@ export default function Home() {
               <ul className="space-y-3.5">
                 {[
                   "Capture personal tasks and quick reminders",
+                  "Create tasks and query status directly via WhatsApp",
                   "Prioritize what needs attention today",
-                  "Track overdue, upcoming, and recurring work",
-                  "Break larger goals into sub-tasks",
+                  "Break larger goals into connected sub-tasks",
                 ].map((item) => (
                   <li
                     key={item}
@@ -205,10 +204,11 @@ export default function Home() {
               </p>
               <ul className="space-y-3.5">
                 {[
-                  "Assign owners and follow progress clearly",
-                  "Manage approval-based and milestone work",
-                  "Collect structured information with forms",
-                  "Review dashboards and reports together",
+                  "Design standard operating procedures with Process Builder",
+                  "Bundle multi-step task types with connected subtasks",
+                  "Inquire task status & get alerts straight in WhatsApp",
+                  "Assign owners and manage approval-based milestones",
+                  "Collect structured info with forms & review live dashboards",
                 ].map((item) => (
                   <li
                     key={item}
@@ -237,32 +237,83 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Card 1: Capture & WhatsApp */}
           <div className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
+              <div className="w-10 h-10 rounded-sm bg-indigo-100/80 text-indigo-600 flex items-center justify-center font-bold text-lg mb-4">
+                💬
+              </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Capture work
+                WhatsApp & Fast Capture
               </h3>
               <p className="text-slate-600 text-sm">
-                Create regular tasks, quick tasks, subtasks, and email-driven
-                action items when work appears.
+                Create tasks directly from WhatsApp messages and get live task status inquiries, updates, and reminders in chat.
               </p>
             </div>
             <Link
               to="/features"
               className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
             >
-              See capture features &rarr;
+              See WhatsApp & capture features &rarr;
             </Link>
           </div>
 
+          {/* Card 2: Process Builder */}
+          <div className="bg-gradient-to-br from-teal-50 to-white border border-teal-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
+            <div>
+              <div className="w-10 h-10 rounded-sm bg-teal-100/80 text-teal-600 flex items-center justify-center font-bold text-lg mb-4">
+                ⎇
+              </div>
+              <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
+                Process Builder & SOPs
+              </h3>
+              <p className="text-slate-600 text-sm">
+                Design standardized, visual workflows with sequential stages,
+                automatic transitions, role-based routing, and approval gates.
+              </p>
+            </div>
+            <Link
+              to="/features"
+              className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+            >
+              See Process Builder &rarr;
+            </Link>
+          </div>
+
+          {/* Card 3: Connected Task Bundler */}
+          <div className="bg-gradient-to-br from-amber-50 to-white border border-amber-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
+            <div>
+              <div className="w-10 h-10 rounded-sm bg-amber-100/80 text-amber-600 flex items-center justify-center font-bold text-lg mb-4">
+                ⛓
+              </div>
+              <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
+                Regular Task Bundler
+              </h3>
+              <p className="text-slate-600 text-sm">
+                Bundle different task types into cohesive packages where subtasks
+                are connected across stages with dependencies and synced progress.
+              </p>
+            </div>
+            <Link
+              to="/features"
+              className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+            >
+              See Task Bundler features &rarr;
+            </Link>
+          </div>
+
+          {/* Card 4: Plan and prioritize */}
           <div className="bg-gradient-to-br from-rose-50 to-white border border-rose-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
+              <div className="w-10 h-10 rounded-sm bg-rose-100/80 text-rose-600 flex items-center justify-center font-bold text-lg mb-4">
+                📅
+              </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
                 Plan and prioritize
               </h3>
               <p className="text-slate-600 text-sm">
-                Use due dates, priorities, reminders, recurring work, and
+                Use due dates, priorities, reminders, recurring routines, and
                 milestones to stay clear on what matters next.
               </p>
             </div>
@@ -274,8 +325,12 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Card 5: Collaborate and approve */}
           <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
+              <div className="w-10 h-10 rounded-sm bg-purple-100/80 text-purple-600 flex items-center justify-center font-bold text-lg mb-4">
+                ✔
+              </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
                 Collaborate and approve
               </h3>
@@ -292,21 +347,25 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Card 6: Inquire, Collect & review */}
           <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
+              <div className="w-10 h-10 rounded-sm bg-blue-100/80 text-blue-600 flex items-center justify-center font-bold text-lg mb-4">
+                ▥
+              </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Collect and review
+                Inquire, Collect & review
               </h3>
               <p className="text-slate-600 text-sm">
-                Use forms, dashboards, reports, and export-ready records to turn
-                work into a reviewable process.
+                Inquire task status via WhatsApp, collect structured input with forms,
+                and review performance on live dashboards and reports.
               </p>
             </div>
             <Link
               to="/features"
               className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
             >
-              See workflow features &rarr;
+              See inquiry & review features &rarr;
             </Link>
           </div>
         </div>
@@ -347,11 +406,11 @@ export default function Home() {
             </div>
             <div className="bg-indigo-900/30 border border-indigo-800/40 p-8 rounded-sm">
               <h3 className="font-outfit text-lg font-bold text-white mb-3">
-                Chat creates tasks. Tasksetu tracks them.
+                WhatsApp creates tasks. Tasksetu tracks & inquires.
               </h3>
               <p className="text-indigo-300 text-sm leading-relaxed">
-                Commitments often begin in conversations. Tasksetu gives those
-                commitments a durable place to live after the chat moves on.
+                Commitments often start in WhatsApp chats. Tasksetu turns messages into
+                actionable tasks and lets you inquire on task status directly in chat.
               </p>
             </div>
           </div>
@@ -375,26 +434,26 @@ export default function Home() {
             {
               num: 1,
               title: "Capture",
-              desc: "Quickly record tasks from thoughts, meetings, emails, calls, chats, or daily conversations.",
-              sub: "No matter where work starts, Tasksetu helps you capture it quickly.",
+              desc: "Quickly record tasks from WhatsApp messages, meetings, emails, calls, voice notes, or daily thoughts.",
+              sub: "Capture work straight from WhatsApp or web the instant it appears.",
             },
             {
               num: 2,
-              title: "Structure",
-              desc: "Add owners, due dates, reminders, priorities, subtasks, recurring schedules, milestones, or approvals.",
-              sub: "Turn raw work into clear next actions.",
+              title: "Structure & Bundle",
+              desc: "Build processes with Process Builder, connect subtasks into task bundles, assign owners, due dates, and approvals.",
+              sub: "Turn isolated to-dos into connected, multi-stage execution.",
             },
             {
               num: 3,
               title: "Follow through",
-              desc: "Use reminders, overdue insights, comments, dashboard views, and status updates to keep work moving.",
-              sub: "Reduce missed follow-ups and repeated status chasing.",
+              desc: "Get instant WhatsApp task inquiries, reminders, overdue insights, comments, and dashboard status.",
+              sub: "Check task status without leaving chat or opening multiple tabs.",
             },
             {
               num: 4,
               title: "Review",
-              desc: "Use reports, histories, forms, and export-ready records to understand what moved, what is delayed, and what needs action.",
-              sub: "Build a reliable record as work grows.",
+              desc: "Use reports, process audits, forms, and export-ready records to track completion and eliminate bottlenecks.",
+              sub: "Build a reliable system of record as work scales.",
             },
           ].map((step) => (
             <div
@@ -435,29 +494,29 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                Daily professional follow-ups
+                WhatsApp task creation & inquiries
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Keep office tasks, reminders, personal commitments, and
-                recurring responsibilities visible in one workspace.
+                In India, daily business runs on WhatsApp. Create tasks directly from
+                messages and check live task status, due work, and team updates without leaving chat.
               </p>
             </div>
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                Manager and team execution
+                Process Builder & task bundles
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Assign work, track owners, review overdue items, manage
-                approvals, and reduce repeated status-check conversations.
+                Connect multi-step operations—from client onboarding to billing handoffs—with
+                standardized processes and interconnected subtasks across task types.
               </p>
             </div>
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                Operations and admin workflows
+                Manager accountability & follow-ups
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Use forms, recurring tasks, approvals, files, dashboards, and
-                reports for structured internal processes.
+                Assign owners, manage approvals, track overdue work, and review
+                dashboards without endless phone calls or status-chasing meetings.
               </p>
             </div>
           </div>
@@ -481,14 +540,16 @@ export default function Home() {
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
+                  "Process builder & SOPs",
+                  "Connected task bundles",
+                  "WhatsApp task & inquiry bot",
                   "Role-based access",
-                  "Email-based authentication",
-                  "Notifications and reminders",
-                  "Dashboards and reports",
-                  "Forms and approvals",
+                  "Subtask dependency links",
+                  "Notifications & reminders",
+                  "Dashboards & reports",
+                  "Forms & approvals",
+                  "Email & WhatsApp capture",
                   "Export-ready records",
-                  "Individual and team use",
-                  "Support-ready launch",
                 ].map((item) => (
                   <div
                     key={item}

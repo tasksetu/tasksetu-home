@@ -76,11 +76,12 @@ export default function About() {
             </p>
             <ul className="space-y-3.5">
               {[
-                "Capture tasks before they are forgotten.",
-                "Assign ownership so accountability is clear.",
+                "Capture tasks via WhatsApp and web before they are forgotten.",
+                "Design standardized SOPs with visual Process Builder.",
+                "Bundle multi-step task types with connected subtasks.",
+                "Inquire on live task status directly in WhatsApp chat.",
+                "Assign ownership and manage multi-level approvals.",
                 "Track follow-ups without depending on memory.",
-                "Manage recurring work without rewriting it again and again.",
-                "Give individuals and managers a practical view of what needs action.",
               ].map((item) => (
                 <li
                   key={item}
@@ -103,40 +104,38 @@ export default function About() {
               What TaskSetu helps you do
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              TaskSetu helps individuals and teams capture tasks quickly,
-              organize them clearly, assign ownership, track progress, manage
-              recurring work, and stay on top of follow-ups without making task
-              management heavy or complicated.
+              TaskSetu helps individuals and teams capture tasks quickly from WhatsApp or web,
+              design visual processes, bundle connected subtasks across task types, track progress,
+              manage recurring routines, and stay on top of follow-ups.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-sm border border-slate-200/60 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Capture work quickly
+                Capture work via WhatsApp & Web
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Add quick tasks, regular tasks, recurring tasks, and follow-ups
-                before they disappear into emails, chats, calls, or handwritten
-                notes.
+                Add quick tasks, send WhatsApp messages, convert emails,
+                and record daily commitments before they disappear into chat threads.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-200/60 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Bring ownership into focus
+                Process Builder & Task Bundles
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Assign work clearly, track who owns what, and reduce confusion
-                around responsibility, approvals, and pending actions.
+                Standardize multi-step workflows with visual Process Builder, and group
+                diverse task types into bundles with connected subtask dependencies.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-200/60 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Track what needs attention
+                Live Inquiries & Accountability
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                See today’s work, overdue items, upcoming tasks, recurring
-                activities, and follow-ups in one practical workspace.
+                Inquire on task status directly in WhatsApp, track overdue items,
+                manage approvals, and view live dashboards without chasing people.
               </p>
             </div>
           </div>

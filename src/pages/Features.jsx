@@ -12,6 +12,24 @@ export default function Features() {
       desc: "See today’s focus, overdue work, upcoming tasks, quick tasks, progress, and work needing attention.",
     },
     {
+      id: "process-builder",
+      icon: "⎇",
+      title: "Process builder",
+      desc: "Design structured, visual workflows and SOPs with stage transitions, automated routing, and approvals.",
+    },
+    {
+      id: "task-bundler",
+      icon: "⛓",
+      title: "Connected task bundler",
+      desc: "Bundle multiple task types into connected packages where subtasks are linked with dependencies and synced progress.",
+    },
+    {
+      id: "whatsapp-integration",
+      icon: "💬",
+      title: "WhatsApp task & inquiry",
+      desc: "Create tasks directly from WhatsApp messages and get live task status inquiries, updates, and reminders in chat.",
+    },
+    {
       id: "quick-tasks",
       icon: "⚡",
       title: "Quick tasks",
@@ -112,6 +130,48 @@ export default function Features() {
       desc2:
         "For managers, dashboard visibility becomes even more useful because it helps identify pending work, overdue assignments, approval bottlenecks, and follow-ups that need attention without repeated status chasing.",
       points: ["Today focus", "Overdue visibility", "Progress review"],
+    },
+    {
+      id: "process-builder",
+      title: "Process builder",
+      desc1:
+        "The Process Builder empowers teams to design, visualize, and standardize multi-step operational workflows. Instead of relying on manual instructions, scattered messages, or loose task lists, teams can build automated pipelines where tasks transition smoothly through predefined stages, validation checkpoints, and milestone reviews.",
+      desc2:
+        "Ideal for onboarding, procurement, client handoffs, and standard operating procedures (SOPs). With conditional branch logic and role-based step routing, every team member knows their exact responsibility at every phase of the process.",
+      points: [
+        "Visual workflow design",
+        "Stage transitions",
+        "SOP automation",
+        "Conditional routing",
+      ],
+    },
+    {
+      id: "task-bundler",
+      title: "Connected task bundler",
+      desc1:
+        "The Connected Task Bundler allows you to group different task types—such as regular tasks, milestones, approvals, and custom forms—into unified execution bundles. Within each bundle, subtasks across various task types are interconnected with clear dependency relationships.",
+      desc2:
+        "When a subtask finishes, connected downstream tasks unlock automatically. This prevents tasks from floating in silos, gives managers 360-degree visibility over multi-part projects, and ensures that complex deliverables move forward in perfect harmony.",
+      points: [
+        "Multi-type bundling",
+        "Connected subtasks",
+        "Dependency mapping",
+        "Cohesive execution",
+      ],
+    },
+    {
+      id: "whatsapp-integration",
+      title: "WhatsApp task creation & inquiry",
+      desc1:
+        "Bring task management directly into the messaging app your team uses every hour. With TaskSetu's WhatsApp integration, users can create tasks on the fly simply by sending a text message, forwarding client requirements, or dropping a voice note to the TaskSetu WhatsApp assistant.",
+      desc2:
+        "Beyond fast capture, users and managers can query TaskSetu right inside WhatsApp to receive real-time task status updates, check overdue work, inquire about assigned items, and receive timely nudges without switching between apps.",
+      points: [
+        "WhatsApp task capture",
+        "Instant task inquiries",
+        "Voice note & text capture",
+        "Real-time chat alerts",
+      ],
     },
     {
       id: "quick-tasks",
@@ -312,7 +372,7 @@ export default function Features() {
                     Capture work
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Quick tasks, regular tasks, email-to-task, and task details.
+                    WhatsApp tasks, quick tasks, regular tasks, and email-to-task.
                   </p>
                 </div>
                 <div className="bg-white/80 p-5 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -320,8 +380,7 @@ export default function Features() {
                     Move work
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Owners, due dates, sub-tasks, reminders, approvals, and
-                    forms.
+                    Process builder, connected task bundles, subtasks, approvals, and forms.
                   </p>
                 </div>
                 <div className="bg-white/80 p-5 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -329,7 +388,7 @@ export default function Features() {
                     Review work
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Dashboards, reports, history, and team accountability.
+                    WhatsApp task inquiries, live dashboards, reports, and accountability.
                   </p>
                 </div>
               </div>
@@ -476,9 +535,7 @@ export default function Features() {
                 Built as a work follow-through system, not just a task list.
               </h2>
               <p className="text-slate-400 text-sm leading-relaxed">
-                Tasksetu combines capture, planning, ownership, reminders,
-                approvals, forms, reports, and history so individuals and teams
-                can reduce missed follow-ups and repeated status chasing.
+                Tasksetu combines WhatsApp capture & inquiry, visual process building, connected task bundles, ownership, reminders, approvals, forms, reports, and history so individuals and teams can reduce missed follow-ups and repeated status chasing.
               </p>
               <div className="bg-slate-900 border border-slate-800 p-4 rounded-sm text-xs text-slate-400 leading-relaxed">
                 Feature access, monthly caps, storage, file-size limits, and
@@ -489,8 +546,10 @@ export default function Features() {
             </div>
             <div className="lg:col-span-5 space-y-3">
               {[
-                "Capture tasks quickly",
-                "Add structure when work needs it",
+                "Capture tasks instantly via web & WhatsApp",
+                "Design standardized SOPs with Process Builder",
+                "Bundle connected subtasks across task types",
+                "Query live task status & get alerts in WhatsApp",
                 "Control decisions with approvals and forms",
                 "Review execution with dashboards and reports",
               ].map((item) => (

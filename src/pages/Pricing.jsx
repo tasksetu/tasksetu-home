@@ -11,11 +11,11 @@ export default function Pricing() {
       price: "INR 0",
       period: "Free to start",
       features: [
-        "Regular tasks",
-        "Sub-tasks",
+        "Regular tasks & sub-tasks",
         "Quick tasks",
         "Personal dashboard",
         "Basic task tracking",
+        "WhatsApp task capture (basic)",
         "Limited email-to-task usage",
       ],
       featured: false,
@@ -31,11 +31,11 @@ export default function Pricing() {
       subtext: "Best for individual professionals and light team usage",
       features: [
         "Everything in Free",
-        "Recurring tasks",
-        "Milestone tasks",
-        "Smart reminders",
-        "Basic forms",
-        "More email-to-task usage",
+        "Connected task bundles",
+        "WhatsApp task creation & alerts",
+        "Recurring tasks & routines",
+        "Milestone tasks & smart reminders",
+        "Basic forms & email-to-task",
       ],
       featured: false,
       buttonText: "Start Plan",
@@ -50,11 +50,11 @@ export default function Pricing() {
       subtext: "Best for managers, small teams, and growing operations",
       features: [
         "Everything in Plan",
-        "Team collaboration",
-        "Task assignment and ownership",
-        "Approvals and workflows",
-        "Team dashboard",
-        "Shared forms and submissions",
+        "Visual Process Builder",
+        "Connected subtasks across task types",
+        "Full WhatsApp bot (create & task inquiries)",
+        "Team collaboration & ownership",
+        "Approvals, workflows & team dashboard",
       ],
       featured: true,
       buttonText: "Start Execute",
@@ -69,11 +69,11 @@ export default function Pricing() {
       subtext: "Best for larger teams and organization-level execution",
       features: [
         "Everything in Execute",
-        "Admin controls",
-        "Advanced permissions",
-        "Advanced reporting",
-        "Higher usage limits",
-        "Priority support",
+        "Advanced Process Builder & SOPs",
+        "Unlimited WhatsApp task inquiries",
+        "Admin controls & advanced permissions",
+        "Advanced execution reporting",
+        "Priority support & higher limits",
       ],
       featured: false,
       buttonText: "Start Optimize",
@@ -83,7 +83,15 @@ export default function Pricing() {
   const faq = [
     {
       q: "Is there a free plan?",
-      a: "Yes. The Free plan is available at INR 0 and is intended for individuals who want to start with basic task and follow-up tracking.",
+      a: "Yes. The Free plan is available at INR 0 and is intended for individuals who want to start with basic task tracking, quick tasks, and personal follow-up management.",
+    },
+    {
+      q: "How does the WhatsApp task creation and inquiry feature work?",
+      a: "TaskSetu connects directly with WhatsApp. You can create tasks by simply sending a message or voice note to the TaskSetu WhatsApp number. You can also chat with TaskSetu to inquire about your pending tasks, overdue follow-ups, and receive instant status updates without opening the web app.",
+    },
+    {
+      q: "What is Process Builder and Connected Task Bundler?",
+      a: "Process Builder lets you design visual multi-stage workflows and standard operating procedures (SOPs). The Connected Task Bundler groups multiple task types together, connecting their subtasks with dependency links so work flows in seamless sequence from start to finish.",
     },
     {
       q: "What is the price of the paid plans?",
@@ -91,15 +99,15 @@ export default function Pricing() {
     },
     {
       q: "Which plan is best for a small team?",
-      a: "Execute is generally better for small teams because it focuses on team collaboration, task ownership, approvals, workflows, shared forms, and team dashboards.",
+      a: "Execute is generally best for small teams because it includes the visual Process Builder, connected subtask bundles, full WhatsApp bot with live inquiries, team approvals, workflows, and team dashboards.",
     },
     {
       q: "Can I start free and upgrade later?",
-      a: "Yes. You can start with the Free plan and upgrade when you need recurring tasks, team collaboration, approvals, forms, admin controls, or advanced reporting.",
+      a: "Yes. You can start with the Free plan and upgrade whenever you need Process Builder, Connected Task Bundles, WhatsApp task inquiries, team approvals, admin controls, or advanced reporting.",
     },
     {
       q: "Who should choose Optimize?",
-      a: "Optimize is suitable for growing companies that need advanced permissions, higher usage limits, better reporting, admin controls, and priority support.",
+      a: "Optimize is suitable for growing companies that need advanced process automation, unlimited WhatsApp inquiries and task bundles, higher usage limits, granular admin permissions, and priority support.",
     },
     {
       q: "How do I start?",
@@ -221,7 +229,7 @@ export default function Pricing() {
       {/* Helper Panel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-br from-indigo-50/60 via-slate-50 to-teal-50/40 border border-slate-200/50 rounded-sm p-8 lg:p-12 shadow-xs">
-          <div className="text-center max-w-2xl mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-outfit text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
               Which plan should you choose?
             </h2>
@@ -238,35 +246,34 @@ export default function Pricing() {
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
                 Use Free when you want to capture personal tasks, quick notes,
-                simple follow-ups, and daily work without team-level controls.
+                basic WhatsApp task entries, and daily work without team-level controls.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Choose Plan if recurring work matters
+                Choose Plan if task bundles & routines matter
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Plan is suitable when you need recurring tasks, milestones,
-                reminders, forms, and better structure for your own work.
+                Plan is suitable when you need connected task bundles, recurring work,
+                milestones, WhatsApp reminders, and structured follow-ups.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Choose Execute if you manage people
+                Choose Execute if you manage people & workflows
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Execute is better when you assign work to others, track
-                ownership, manage approvals, review progress, and need team
-                visibility.
+                Execute is ideal when you need visual Process Builder, connected subtasks
+                across task types, WhatsApp task inquiries, team approvals, and shared dashboards.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs">
               <h3 className="font-outfit text-base font-bold text-slate-900 mb-2">
-                Choose Optimize if you need more control
+                Choose Optimize if you need enterprise control
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Optimize is designed for growing teams that need admin controls,
-                advanced permissions, stronger reporting, and priority support.
+                Optimize is designed for growing teams needing advanced SOP automation,
+                unlimited WhatsApp inquiries & bundles, admin permissions, and priority support.
               </p>
             </div>
           </div>
@@ -275,7 +282,7 @@ export default function Pricing() {
 
       {/* Upgrade Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="font-outfit text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
             What grows as you upgrade?
           </h2>
@@ -291,8 +298,8 @@ export default function Pricing() {
               More execution power
             </h3>
             <p className="text-slate-600 text-xs leading-relaxed">
-              Move from basic task tracking to recurring tasks, milestones,
-              approvals, forms, dashboards, and stronger reporting.
+              Move from basic task tracking to Process Builder workflows, connected task bundles,
+              WhatsApp task inquiries, approvals, and live dashboards.
             </p>
           </div>
           <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs">
