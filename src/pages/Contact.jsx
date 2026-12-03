@@ -2,10 +2,21 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000' || 'https://api.tasksetu.com'||'https://tasksetu.com').replace(
-  /\/$/,
-  ''
-);
+const getApiBaseUrl = () => {
+  const envUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (envUrl) return envUrl.replace(/\/$/, '');
+
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ) {
+    return 'http://localhost:5000';
+  }
+
+  return 'https://tasksetu.app';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 const submitContactInquiry = async (payload) => {
   const response = await fetch(`${API_BASE_URL}/api/contact`, {
