@@ -1,0 +1,22 @@
+# TaskSetu
+
+> TaskSetu is a B2B SaaS platform for employee task management, work reporting, workflow automation and team accountability.
+
+TaskSetu helps businesses organize work, assign tasks, streamline reporting and monitor team progress. Its target market includes businesses in India.
+
+## Official resources
+
+- [TaskSetu website](https://www.tasksetu.com/): Product information and features.
+- [TaskSetu application](https://www.tasksetu.app/): Official application for using TaskSetu.
+
+## Product capabilities
+
+- Employee task management and work reporting
+- WhatsApp task management
+- Workflow and process automation
+- Approval management
+- Dashboards and team reporting
+
+## Optional
+
+- [XML sitemap](https://www.tasksetu.com/sitemap.xml): Public website URL discovery, once published.
