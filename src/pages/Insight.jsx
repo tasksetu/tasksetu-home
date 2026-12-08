@@ -111,6 +111,26 @@ export default function Insight() {
               </article>
             </Link>
 
+            {/* Article Card 4 */}
+            <Link to="/insight/thepsychologyofwork/why-we-wait-for-a-follow-up" className="block group">
+              <article className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 group-hover:border-l-teal-500 group-hover:shadow-md transition-all duration-300 h-full flex flex-col">
+                <div className="space-y-4">
+                  <h2 className="font-outfit text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    Why We Often Wait for a Follow-Up{" "}
+                    <span className="text-indigo-600 group-hover:text-teal-600 transition-colors">
+                      Before Starting Work
+                    </span>
+                  </h2>
+                  <p className="text-slate-600 leading-relaxed text-base line-clamp-3">
+                    A message arrives on Monday morning: "Can you share the updated proposal when you get a chance?" You read it and make a mental note. Tuesday passes. Wednesday passes. Then Thursday's follow-up triggers action in twenty minutes...
+                  </p>
+                  <div className="pt-4 flex items-center text-sm font-bold text-indigo-600 group-hover:text-teal-600 transition-colors">
+                    Read article &rarr;
+                  </div>
+                </div>
+              </article>
+            </Link>
+
           </div>
           
           {/* Sidebar / About */}

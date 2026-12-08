@@ -191,16 +191,6 @@ export default function InsightArticle2() {
                 <p className="text-slate-600 leading-relaxed text-base">Sometimes the difference between a productive day and a frustrating one isn't working harder. It's answering that question early.</p>
               </div>
 
-              <div className="space-y-4 pt-8 border-t border-slate-100 mt-8">
-                <h3 className="font-outfit text-xl font-bold text-slate-900">About The Psychology of Work</h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  The Psychology of Work is an editorial series by Tasksetu that explores the behavioral science behind productivity, decision-making, workplace habits, and why people struggle to get work done despite their best intentions.
-                </p>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  Rather than offering quick productivity hacks, the series focuses on understanding how people actually work, and how better systems can reduce mental friction and help individuals and teams perform at their best.
-                </p>
-              </div>
-
             </article>
           </div>
           

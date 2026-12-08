@@ -402,17 +402,6 @@ export default function InsightArticle3() {
                 </div>
               </div>
 
-              {/* About The Psychology of Work in article */}
-              <div className="space-y-4 pt-4 border-t border-slate-100">
-                <h3 className="font-outfit text-xl font-bold text-slate-900">About The Psychology of Work</h3>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  The Psychology of Work is an editorial series by Tasksetu that explores the behavioral science behind productivity, decision-making, workplace habits, and why people struggle to get work done despite their best intentions.
-                </p>
-                <p className="text-slate-600 leading-relaxed text-base">
-                  Rather than offering quick productivity hacks, the series focuses on understanding how people actually work, and how better systems can reduce mental friction and help individuals and teams perform at their best.
-                </p>
-              </div>
-
             </article>
           </div>
           

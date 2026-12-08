@@ -712,6 +712,12 @@ export default function UsecaseStopManagingScatteredTasks() {
                 </p>
                 <div className="space-y-2 pt-1">
                   <Link
+                    to="/insight/thepsychologyofwork/why-we-wait-for-a-follow-up"
+                    className="block text-xs font-semibold text-indigo-600 hover:text-teal-600 transition-colors"
+                  >
+                    &rarr; Why We Often Wait for a Follow-Up Before Starting Work
+                  </Link>
+                  <Link
                     to="/insight/thepsychologyofwork/ill-do-it-later"
                     className="block text-xs font-semibold text-indigo-600 hover:text-teal-600 transition-colors"
                   >
