@@ -193,9 +193,9 @@ export const blogPosts = [
           'Make task status visible, agree when employees should update progress and use reminders or notifications where appropriate. Managers can then focus follow-ups on exceptions, blockers and work at risk.',
       },
     ],
-    authorName: 'TaskSetu Editorial Team',
+    authorName: 'TaskSetu Team',
     authorBio:
-      'The TaskSetu Editorial Team writes practical guides on team task management, follow-up tracking, recurring workflows, approvals and accountability for growing businesses.',
+      'The TaskSetu Team writes practical guides on team task management, follow-up tracking, recurring workflows, approvals and accountability for growing businesses.',
   },
   {
     slug: 'approval-tasks-reduce-follow-up-chaos',
