@@ -294,7 +294,7 @@ export default function Home() {
                 Bundle different task types into cohesive packages where subtasks
                 are connected across stages with dependencies and synced progress.
               </p>
-            </div>
+            </div>  
             <Link
               to="/features"
               className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"

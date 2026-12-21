@@ -10,6 +10,7 @@ export default function Header() {
     { name: "Home", path: "/" },
     { name: "Features", path: "/features" },
     { name: "Use cases", path: "/usecases" },
+    { name: "Blog", path: "/blog" },
     { 
       name: "Insight", 
       dropdown: [

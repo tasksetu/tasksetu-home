@@ -34,6 +34,7 @@ export default function Footer() {
               <div className="flex flex-col items-start gap-2.5 text-sm">
                 <Link to="/features" onClick={() => handleSameRouteScroll('/features')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Features</Link>
                 <Link to="/usecases" onClick={() => handleSameRouteScroll('/usecases')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Use cases</Link>
+                <Link to="/blog" onClick={() => handleSameRouteScroll('/blog')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Blog</Link>
                 <Link to="/insight" onClick={() => handleSameRouteScroll('/insight')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Insight</Link>
               </div>
               <div className="flex flex-col items-start gap-2.5 text-sm">
