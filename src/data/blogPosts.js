@@ -193,9 +193,231 @@ export const blogPosts = [
           'Make task status visible, agree when employees should update progress and use reminders or notifications where appropriate. Managers can then focus follow-ups on exceptions, blockers and work at risk.',
       },
     ],
-    authorName: 'TaskSetu Team',
+    authorName: 'Ashish Jha, Manager IT',
     authorBio:
-      'The TaskSetu Team writes practical guides on team task management, follow-up tracking, recurring workflows, approvals and accountability for growing businesses.',
+      'Ashish Jha writes practical guides on team task management, follow-up tracking, recurring workflows, approvals and accountability for growing businesses.',
+  },
+  {
+    slug: 'manage-daily-business-operations',
+    featured: true,
+    title: 'How to Manage Daily Operations in a Growing Small Business',
+    seoTitle: 'How to Manage Daily Operations in a Growing Small Business | TaskSetu',
+    description:
+      'Learn how to manage daily operations in a growing small business. Organise employees, streamline processes, track tasks and improve operational efficiency.',
+    excerpt:
+      'As a small business grows, daily operations become more complex. Learn how to organise responsibilities, standardise processes and keep work moving.',
+    canonicalUrl: 'https://www.tasksetu.com/blog/manage-daily-business-operations',
+    category: 'Small Business Management',
+    tags: [
+      'Small business operations',
+      'Business processes',
+      'Workflow management',
+      'Operational efficiency',
+    ],
+    primaryKeyword: 'small business operations management',
+    secondaryKeywords: [
+      'how to manage daily business operations',
+      'small business management',
+      'business operations management',
+      'manage business processes',
+      'small business workflow management',
+      'business process automation',
+      'improve operational efficiency',
+    ],
+    datePublished: '2026-12-22',
+    dateModified: '2026-12-22',
+    readTime: '8 min read',
+    meta: 'By Pradeep Kumar, CIO · Dec 22, 2026 · 8 min read',
+    lead:
+      'Running a small business means handling several responsibilities at once. From managing customers and employees to overseeing sales, delivery and administration, there is always something that needs attention. In the early stages, the owner may know every customer, make most decisions and keep track of important activities personally. As the business grows, that approach becomes harder to sustain. More customers bring more commitments, more employees need coordination, and new services or projects introduce additional steps and approvals. Effective small business operations management is about building a practical way to run the work—not making the owner the point of contact for every activity. Clear responsibilities, repeatable processes and visibility into daily work help a business grow without adding unnecessary operational confusion.',
+    sections: [
+      {
+        heading: '1. Document your daily business operations',
+        paragraphs: [
+          'Start by understanding what actually happens in the business. Many small organisations rely on informal processes: employees know what to do, but important operational knowledge lives in conversations or in the experience of a few people. This can create problems when someone is unavailable, responsibilities change or the business expands.',
+          'List the activities that keep the business running. A digital marketing agency, for example, may need to manage enquiries, proposals, campaign planning, content reviews, advertising, client reporting and invoicing. An IT services company may need to coordinate project planning, development, testing, support and deployment.',
+          'Document the basic steps, the person responsible and the expected outcome. Start simply. The goal is to make important work understandable and repeatable, not to create lengthy documents that employees will not use.',
+        ],
+        bullets: [
+          'List the main recurring activities in each function.',
+          'Identify who performs, reviews and approves each activity.',
+          'Record the expected output and important hand-offs.',
+          'Review the documentation when the process changes.',
+        ],
+      },
+      {
+        heading: '2. Define roles and responsibilities clearly',
+        paragraphs: [
+          'As a business grows, the owner cannot remain directly responsible for every activity. Delegation becomes essential, but delegating without defining responsibilities can create confusion.',
+          'For each important activity, clarify who performs the work, who reviews it, who provides inputs and who has authority to approve the outcome. For a new customer project, sales may capture requirements, a project manager may plan and allocate work, the delivery team may execute, a reviewer may check the output and the owner may approve major commercial decisions.',
+          'Clear ownership reduces dependency on the owner and helps employees understand what is expected. It also makes hand-offs between teams easier to manage.',
+        ],
+        bullets: [
+          'Who is responsible for doing the work?',
+          'Who reviews or approves the result?',
+          'Who must provide information or inputs?',
+          'When is the activity expected to be completed?',
+        ],
+      },
+      {
+        heading: '3. Establish standard operating procedures (SOPs)',
+        paragraphs: [
+          'Standard Operating Procedures (SOPs) describe how a repeatable activity should be performed. They help a business maintain consistency as work is shared across employees or locations.',
+          'A customer onboarding SOP might cover recording the enquiry, understanding requirements, preparing a proposal, obtaining approval, confirming the engagement, collecting documents and initiating delivery. The exact steps will vary by business, but documenting them reduces the need to explain the process from scratch every time.',
+          'Keep SOPs practical, easy to find and up to date. A short checklist that employees actually follow is often more useful than a lengthy manual that nobody opens.',
+        ],
+        bullets: [
+          'Employee onboarding.',
+          'Customer onboarding and service delivery.',
+          'Project initiation and quality checks.',
+          'Customer support and periodic reporting.',
+          'Purchase requests and internal approvals.',
+        ],
+      },
+      {
+        heading: '4. Organise tasks, deadlines and priorities',
+        paragraphs: [
+          'Daily operations involve many activities happening at the same time. Some are planned, while others arise unexpectedly. Without a reliable way to record and assign work, important activities can be overlooked.',
+          'Each task should have a clear description, an owner, a priority, a deadline and the information needed to complete it. For a new service launch, for example, the business may need to finalise pricing, prepare marketing material, update the website, train the sales team and create customer-support documentation. Breaking the launch into tasks makes ownership and progress easier to see.',
+          'Plan recurring activities such as weekly reporting, monthly reviews, customer follow-ups and maintenance in advance. These should not depend entirely on someone remembering to do them. If you also need a practical system to [manage team tasks and track work progress](/blog/how-to-manage-team-tasks), start with clear ownership and visible status updates.',
+        ],
+        bullets: [
+          'Record work in a shared system rather than relying on memory.',
+          'Assign an accountable owner to each activity.',
+          'Set realistic priorities and due dates.',
+          'Break larger deliverables into smaller tasks or milestones.',
+          'Review overdue work and resolve blockers.',
+        ],
+      },
+      {
+        heading: '5. Streamline approvals and decision-making',
+        paragraphs: [
+          'Approvals are a normal part of business operations, but unclear approval routes can slow work down. A proposal may need review by a department head and then approval by the owner. If it is shared across email, messaging and phone calls, people may not know who needs to act next.',
+          'Define what needs approval, who is authorised to approve it and whether approvals happen in sequence or in parallel. Make pending decisions visible and establish a sensible way to escalate items that are holding up delivery.',
+          'Not every decision needs to reach the owner. Clear authority limits can help employees make routine decisions while keeping higher-impact decisions with the appropriate manager.',
+        ],
+        bullets: [
+          'Identify the decisions that genuinely require approval.',
+          'Define approvers and the approval sequence.',
+          'Make pending approvals visible.',
+          'Set escalation rules for decisions that are delaying work.',
+        ],
+      },
+      {
+        heading: '6. Improve communication and operational visibility',
+        paragraphs: [
+          'Small businesses often coordinate work through WhatsApp, email, phone calls and face-to-face conversations. These channels are useful, but important information can become scattered. A customer may request a change in one conversation, the team may discuss it in a meeting and a revised deadline may be shared by email.',
+          'Establish simple communication practices: document important instructions, connect updates to the relevant work, share information with the people who need it and record decisions that affect scope or deadlines. Encourage employees to flag delays early.',
+          'Operational visibility means the owner or manager can understand the state of important work without contacting every employee individually. It helps identify problems while there is still time to respond.',
+        ],
+        bullets: [
+          'Keep important instructions and decisions accessible.',
+          'Connect discussions to the work they relate to.',
+          'Share updates with relevant people.',
+          'Make pending responsibilities and blockers visible.',
+        ],
+      },
+      {
+        heading: '7. Automate repetitive business processes',
+        paragraphs: [
+          'Many business activities follow the same steps every time. Employee onboarding, monthly reporting, project initiation, marketing campaigns and customer follow-ups are common examples. Recreating the same tasks manually can waste time and increase the chance of missing a step.',
+          'Business process automation can help coordinate repeatable work. A digital marketing agency, for example, could create a reusable campaign workflow covering requirements, strategy, internal review, client approval, creative production, scheduling and reporting. The workflow can be initiated for each new campaign instead of rebuilding the task list from scratch.',
+          'Automation should support people, not remove necessary judgement. Start with stable, repetitive processes and keep human review where decisions, exceptions or approvals require it.',
+        ],
+        bullets: [
+          'Identify activities that repeat regularly.',
+          'Map the steps, owners, dependencies and approvals.',
+          'Standardise the process before automating it.',
+          'Review the workflow periodically and improve it as the business changes.',
+        ],
+      },
+      {
+        heading: '8. Monitor operations through reports and dashboards',
+        paragraphs: [
+          'Business owners need more than individual task updates. They need an overall view of how important activities are progressing. A small set of meaningful indicators can help identify bottlenecks and workload issues.',
+          'Useful measures include pending activities, overdue tasks, workload by team or person, completion against planned deadlines, approval status and progress through repeatable processes. If customer onboarding regularly takes longer than expected, for example, the business can investigate whether the cause is missing information, internal approvals or limited team capacity.',
+          'Start with a few indicators that support decisions. Avoid producing reports simply for the sake of reporting.',
+        ],
+        bullets: [
+          'Pending and overdue activities.',
+          'Workload distribution across employees or teams.',
+          'Completion against agreed deadlines.',
+          'Approvals awaiting action.',
+          'Progress through important business processes.',
+        ],
+      },
+      {
+        heading: '9. Choose the right business management tools',
+        paragraphs: [
+          'Spreadsheets, messaging applications and email may be enough when a business is very small. As activities increase, however, disconnected tools can make it harder to coordinate work and maintain a reliable view of progress.',
+          'Different software categories solve different problems. Accounting software manages financial records, CRM systems support sales and customer relationships, project management tools coordinate projects, task management software organises assigned work, and workflow management tools help structure repeatable processes and approvals.',
+          'A business may need several complementary systems rather than one application for everything. Choose tools that fit the actual operating model, are easy for employees to adopt and solve a real coordination problem.',
+        ],
+        bullets: [
+          'Task creation, ownership, deadlines and priorities.',
+          'Recurring activities and subtasks.',
+          'Comments, attachments and progress updates.',
+          'Approval workflows and process automation.',
+          'Dashboards and reports for managers.',
+          'Ease of use, adoption and fit with existing systems.',
+        ],
+      },
+      {
+        heading: 'How Tasksetu helps small businesses organise daily operations',
+        paragraphs: [
+          'Tasksetu is a [task and workflow management platform](/features) that helps organisations organise activities, assign responsibilities and monitor work progress. Teams can create tasks with owners, priorities and deadlines, break larger assignments into subtasks, collaborate through comments and attachments, and review work through individual and management dashboards.',
+          'Tasksetu supports recurring tasks and approval-based activities. Its Process Builder lets teams create reusable processes involving regular tasks, milestones, approvals, email tasks and linked activities. A business could create an employee onboarding process or a standard client campaign workflow and initiate it whenever required.',
+          'Tasksetu also supports WhatsApp integration for verified users, including quick digests, general enquiries and task creation. These capabilities are intended to help businesses bring task coordination and repeatable execution into a more organised environment.',
+        ],
+        callout: {
+          title: 'Bring more structure to everyday business work',
+          body: 'Explore how Tasksetu can help your business organise tasks, coordinate approvals and manage repeatable workflows.',
+          linkLabel: 'Explore Tasksetu',
+          linkHref: 'https://tasksetu.app',
+        },
+      },
+      {
+        heading: 'Conclusion',
+        paragraphs: [
+          'Managing daily operations becomes more challenging as a business grows, but growth does not have to mean more confusion. Document important processes, define responsibilities, organise tasks and approvals, and make progress visible. Use automation for stable, repetitive work and choose tools that employees can adopt consistently. The aim is to build a business that runs through clear processes, accountable people and reliable systems—not one where every activity depends on the owner’s personal attention.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is small business operations management?',
+        answer:
+          'Small business operations management is the process of organising the day-to-day activities that keep a business running. It includes responsibilities, workflows, people, approvals, resources and performance monitoring.',
+      },
+      {
+        question: 'How can I manage daily operations in a small business?',
+        answer:
+          'Start by listing recurring activities, assigning clear owners, documenting important procedures, setting task priorities and deadlines, and reviewing pending work. Introduce tools or automation where they solve a real coordination problem.',
+      },
+      {
+        question: 'Why are SOPs important for small businesses?',
+        answer:
+          'SOPs document how repeatable activities should be performed. They help employees follow consistent steps, reduce reliance on individual memory and make it easier to delegate work as the business grows.',
+      },
+      {
+        question: 'What tools are useful for managing small business operations?',
+        answer:
+          'The right tools depend on the business. Common categories include accounting software, CRM, project management, task management and workflow management platforms. Choose tools based on the processes you need to organise.',
+      },
+      {
+        question: 'How can a small business reduce dependence on its owner?',
+        answer:
+          'Document routine processes, delegate clear responsibilities, define decision-making authority and use shared systems to track work. This allows employees to handle routine activities while the owner focuses on decisions that need their attention.',
+      },
+      {
+        question: 'What is the difference between task management and workflow management?',
+        answer:
+          'Task management focuses on individual activities, owners and deadlines. Workflow management focuses on how a series of tasks, hand-offs, dependencies and approvals fit together to complete a repeatable process.',
+      },
+    ],
+    authorName: 'Pradeep Kumar, CIO',
+    authorBio:
+      'Pradeep Kumar writes practical guides on small business operations, repeatable workflows, approvals and accountability for growing teams.',
   },
   {
     slug: 'approval-tasks-reduce-follow-up-chaos',

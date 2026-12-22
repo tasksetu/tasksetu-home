@@ -463,7 +463,7 @@ export default function BlogPost() {
               {relatedPosts.map((related) => (
                 <article
                   key={related.slug}
-                  className="bg-white p-6 rounded-sm border border-slate-200/70 border-l-4 border-l-indigo-600 hover:border-l-teal-500 hover-lift shadow-xs transition-all flex flex-col justify-between"
+                  className="bg-white p-6 rounded-sm border border-slate-200/70 border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-colors duration-300 shadow-xs flex flex-col justify-between"
                 >
                   <div>
                     <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-slate-50 border border-slate-200/70 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
