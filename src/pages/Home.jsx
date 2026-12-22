@@ -123,27 +123,27 @@ export default function Home() {
               {/* Trust Points */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
                     Capture Fast
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
                     Create tasks from WhatsApp, meetings, calls, emails, chats,
                     or your own thoughts.
                   </p>
                 </div>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
                     Follow Up
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
                     Manage due dates, reminders, priorities, overdue work, and
                     task ownership.
                   </p>
                 </div>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
                     Workflows & Bundles
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
                     Build repeatable processes, connect subtasks, manage
                     approvals, and review progress.

@@ -29,7 +29,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="md:col-span-5">
-            <h3 className="text-sm font-semibold text-slate-200 tracking-wider uppercase mb-4">Navigation</h3>
+            <p className="text-sm font-semibold text-slate-200 tracking-wider uppercase mb-4">Navigation</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div className="flex flex-col items-start gap-2.5 text-sm">
                 <Link to="/features" onClick={() => handleSameRouteScroll('/features')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Features</Link>
@@ -51,7 +51,7 @@ export default function Footer() {
 
           {/* Dedicated Contact Section */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-sm font-semibold text-slate-200 tracking-wider uppercase">Contact</h3>
+            <p className="text-sm font-semibold text-slate-200 tracking-wider uppercase">Contact</p>
             <p className="text-xs leading-relaxed text-slate-400">
               Need a team demo, onboarding help, or have a question? Reach out to our team.
             </p>
