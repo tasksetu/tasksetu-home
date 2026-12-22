@@ -2,7 +2,7 @@ import { useLocation } from 'react-router-dom';
 import ReactGA from 'react-ga4';
 
 // WhatsApp Click-to-Chat config (digits only, including country code)
-const WHATSAPP_NUMBER = '918931056744';
+const WHATSAPP_NUMBER = '919818311226';
 const DEFAULT_MESSAGE = 'Hi TaskSetu team, I would like to know more about TaskSetu.';
 
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
