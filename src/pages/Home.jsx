@@ -1,7 +1,76 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
+import ReactGA from "react-ga4";
+
+const HOME_FAQS = [
+  {
+    q: "What is task management software?",
+    a: "Task management software helps individuals and teams organise work, create and assign tasks, set priorities and deadlines, track progress, and manage follow-ups. It provides a central place to see what needs to be done, who is responsible, and what is pending.",
+  },
+  {
+    q: "What is Tasksetu?",
+    a: "Tasksetu is a task management and workflow platform that helps individuals, managers, and growing teams organise daily work. It supports task creation, assignment, recurring tasks, WhatsApp task capture and inquiries, connected subtasks, approvals, Process Builder, dashboards, and reports.",
+  },
+  {
+    q: "Can Tasksetu be used by small businesses?",
+    a: "Yes. Tasksetu can help small businesses organise daily activities, assign responsibilities, track pending work, manage recurring tasks, and establish repeatable business processes. Teams can start with basic task tracking and introduce more structured workflows as their needs grow.",
+  },
+  {
+    q: "Can I use Tasksetu for personal task management as well as team management?",
+    a: "Yes. Individuals can use Tasksetu to organise personal tasks, priorities, and reminders. Organisations can use it to assign work across teams, manage approvals, create repeatable processes, and review progress through dashboards and reports.",
+  },
+  {
+    q: "Can I create tasks through WhatsApp in Tasksetu?",
+    a: "Yes. After verifying their WhatsApp number in Tasksetu, users can create tasks through WhatsApp and use the integration for task inquiries and quick updates.",
+  },
+  {
+    q: "What is Process Builder in Tasksetu?",
+    a: "Process Builder helps users create repeatable business processes by connecting tasks, milestones, approvals, and email steps into a structured workflow. A process can be created once and initiated whenever it is needed.",
+  },
+  {
+    q: "Can Tasksetu track recurring tasks and follow-ups?",
+    a: "Yes. Tasksetu supports recurring tasks, due dates, priorities, reminders, and task tracking to help individuals and teams manage regular activities and follow-ups.",
+  },
+  {
+    q: "Does Tasksetu provide dashboards and reports?",
+    a: "Yes. Tasksetu provides dashboards and reports that help users review task progress and give managers visibility into work across their teams.",
+  },
+];
+
+const trackCta = (action, label) => {
+  ReactGA.event({
+    category: "CTA",
+    action,
+    label,
+  });
+};
 
 export default function Home() {
+  useEffect(() => {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: HOME_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-home-schema", "faq");
+    script.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Section */}
@@ -10,36 +79,44 @@ export default function Home() {
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-indigo-300/20 to-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Column: Title, description, CTA buttons, and Trust points */}
+            {/* Left Column: Eyebrow, H1, description, CTA buttons, and Trust points */}
             <div className="lg:col-span-7 space-y-6">
+              <p className="inline-flex items-center px-3 py-1 rounded-sm bg-indigo-50 border border-indigo-100 font-outfit text-xs sm:text-sm font-bold text-indigo-700 tracking-wide text-left">
+                Turn scattered work into clear follow-through.
+              </p>
               <h1
                 style={{ lineHeight: "1.1" }}
                 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-relaxed text-left"
               >
-                Turn scattered work into{" "}
+                Task Management Software for{" "}
                 <span className="bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
-                  clear follow-through.
+                  Growing Businesses
                 </span>
               </h1>
               <p className="text-lg text-slate-600 leading-relaxed text-left">
-                Tasksetu helps individuals, managers, and growing teams capture
-                tasks from WhatsApp or web, design visual workflows with Process Builder,
-                bundle connected subtasks, manage approvals, and track follow-through effortlessly.
+                Tasksetu helps individuals, managers, and growing teams bring
+                daily work together in one organised place. Capture tasks from
+                WhatsApp or the web, assign responsibilities, set priorities and
+                deadlines, design visual workflows with Process Builder, manage
+                approvals, and track work progress without losing sight of what
+                needs to get done.
               </p>
               <div className="flex flex-wrap gap-4 pt-2 justify-start">
                 <a
                   href="https://tasksetu.app/register"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackCta("start_free_click", "home_hero")}
                   className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl hover:translate-y-[-1px] transition-all duration-200 items-center justify-center"
                 >
-                  Start free
+                  Start Free
                 </a>
                 <Link
-                  to="/features"
+                  to="/contact"
+                  onClick={() => trackCta("book_demo_click", "home_hero")}
                   className="inline-flex h-8 px-4 text-xs font-bold text-indigo-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-sm shadow-sm hover:shadow hover:translate-y-[-1px] transition-all duration-200 items-center justify-center"
                 >
-                  Explore features
+                  Book a Demo
                 </Link>
               </div>
 
@@ -47,20 +124,20 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
                   <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Capture fast
+                    Capture Fast
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Quick tasks from WhatsApp, meetings, calls, chats, email, or your own
-                    thoughts.
+                    Create tasks from WhatsApp, meetings, calls, emails, chats,
+                    or your own thoughts.
                   </p>
                 </div>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
                   <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Follow up
+                    Follow Up
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Due dates, reminders, WhatsApp inquiries, priorities, overdue work, and
-                    ownership.
+                    Manage due dates, reminders, priorities, overdue work, and
+                    task ownership.
                   </p>
                 </div>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -68,8 +145,8 @@ export default function Home() {
                     Workflows & Bundles
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Process builder, connected task bundles, subtasks, approvals, and
-                    reports.
+                    Build repeatable processes, connect subtasks, manage
+                    approvals, and review progress.
                   </p>
                 </div>
               </div>
@@ -110,44 +187,52 @@ export default function Home() {
 
       {/* Problem Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-outfit text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <h2 className="font-outfit text-3xl sm:text-4xl font-bold text-slate-900">
             Work gets lost when follow-ups live everywhere.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Tasks start in emails, calls, chats, meetings, forms, and quick
-            verbal commitments. Tasksetu brings those scattered action items
-            into one reliable system for ownership, reminders, review, and
-            closure.
+            Tasks often begin in emails, calls, chats, meetings, forms, and
+            quick verbal commitments. When work is scattered across different
+            places, it becomes difficult to remember what needs to be done, who
+            is responsible, and what is still pending.
+          </p>
+          <p className="text-slate-600 text-base sm:text-lg">
+            Tasksetu brings these scattered action items into one reliable task
+            management system, helping individuals and teams manage ownership,
+            reminders, progress, and closure.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
             <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-              WhatsApp & emails create tasks
+              WhatsApp & Emails Create Tasks
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Important requests arrive in WhatsApp messages and inboxes. Capture them as
-              trackable tasks directly via WhatsApp integration or forward instead of letting them slip.
+              Important requests often arrive through WhatsApp messages and
+              email inboxes. Capture them as trackable tasks through Tasksetu's
+              WhatsApp integration or by forwarding emails, instead of letting
+              important work slip through.
             </p>
           </div>
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
             <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-              Calls create promises
+              Calls Create Promises
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Convert conversations into clear owners, dates, priorities,
-              connected subtasks, and reminders before the day moves on.
+              Turn conversations and commitments into clear tasks with assigned
+              owners, due dates, priorities, connected subtasks, and reminders.
             </p>
           </div>
           <div className="bg-white p-8 rounded-sm border border-slate-100 hover-lift shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
             <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-              Teams need accountability
+              Teams Need Accountability
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Managers need visibility into Process Builder pipelines, connected task bundles,
-              overdue items, and approvals without chasing status repeatedly.
+              Managers need visibility into workflows, connected task bundles,
+              overdue items, and approvals without repeatedly chasing team
+              members for updates.
             </p>
           </div>
         </div>
@@ -162,15 +247,17 @@ export default function Home() {
               effort.
             </h2>
             <p className="text-slate-400 text-base sm:text-lg">
-              Start with your own daily task list. Add structure when work needs
-              owners, approvals, forms, reporting, and shared accountability.
+              Tasksetu is a task management app for both personal productivity
+              and team execution. Start by organising your own daily tasks. As
+              work grows, bring in team members, assign responsibilities, manage
+              approvals, collect information, and build repeatable processes.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
             <div className="bg-slate-800/50 border border-slate-800 rounded-sm p-8 lg:p-10">
               <h3 className="font-outfit text-2xl font-bold text-indigo-400 mb-4">
-                For individuals
+                For Individuals
               </h3>
               <p className="text-slate-300 text-base mb-3">
                 Keep your day visible without juggling notes, chat messages,
@@ -178,10 +265,10 @@ export default function Home() {
               </p>
               <ul className="space-y-3.5">
                 {[
-                  "Capture personal tasks and quick reminders",
-                  "Create tasks and query status directly via WhatsApp",
-                  "Prioritize what needs attention today",
-                  "Break larger goals into connected sub-tasks",
+                  "Capture personal tasks and quick reminders.",
+                  "Create tasks and inquire about task status directly through WhatsApp.",
+                  "Prioritise what needs attention today.",
+                  "Break larger goals into connected subtasks.",
                 ].map((item) => (
                   <li
                     key={item}
@@ -196,7 +283,7 @@ export default function Home() {
 
             <div className="bg-slate-800/50 border border-slate-800 rounded-sm p-8 lg:p-10">
               <h3 className="font-outfit text-2xl font-bold text-teal-400 mb-4">
-                For managers and teams
+                For Managers and Teams
               </h3>
               <p className="text-slate-300 text-base mb-3">
                 Bring structure to work that needs ownership, review, approvals,
@@ -204,11 +291,11 @@ export default function Home() {
               </p>
               <ul className="space-y-3.5">
                 {[
-                  "Design standard operating procedures with Process Builder",
-                  "Bundle multi-step task types with connected subtasks",
-                  "Inquire task status & get alerts straight in WhatsApp",
-                  "Assign owners and manage approval-based milestones",
-                  "Collect structured info with forms & review live dashboards",
+                  "Design standard operating procedures using Process Builder.",
+                  "Bundle multi-step task types with connected subtasks.",
+                  "Inquire about task status and receive alerts through WhatsApp.",
+                  "Assign owners and manage approval-based milestones.",
+                  "Collect structured information through forms and review dashboards.",
                 ].map((item) => (
                   <li
                     key={item}
@@ -231,9 +318,10 @@ export default function Home() {
             Not just task storage. A practical follow-through system.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Most tools help you create lists. Tasksetu is built around daily
-            execution: capture quickly, organize clearly, follow up on time, and
-            review work as it moves.
+            Most task management tools help you create lists. Tasksetu focuses
+            on what happens after a task is created: capturing work quickly,
+            organising it clearly, assigning responsibility, following up on
+            time, and reviewing progress.
           </p>
         </div>
 
@@ -248,7 +336,10 @@ export default function Home() {
                 WhatsApp & Fast Capture
               </h3>
               <p className="text-slate-600 text-sm">
-                Create tasks directly from WhatsApp messages and get live task status inquiries, updates, and reminders in chat.
+                Create tasks directly from WhatsApp messages and use WhatsApp to
+                inquire about task status, receive updates, and stay informed
+                about reminders. You can also capture work through the web
+                application and email.
               </p>
             </div>
             <Link
@@ -269,8 +360,10 @@ export default function Home() {
                 Process Builder & SOPs
               </h3>
               <p className="text-slate-600 text-sm">
-                Design standardized, visual workflows with sequential stages,
-                automatic transitions, role-based routing, and approval gates.
+                Design standardised visual workflows for repeatable business
+                processes. Create processes with multiple stages, tasks,
+                milestones, role-based routing, and internal or external approval
+                steps. Set up a process once and initiate it whenever required.
               </p>
             </div>
             <Link
@@ -281,40 +374,43 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Card 3: Connected Task Bundler */}
+          {/* Card 3: Connected Task Bundles */}
           <div className="bg-gradient-to-br from-amber-50 to-white border border-amber-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
               <div className="w-10 h-10 rounded-sm bg-amber-100/80 text-amber-600 flex items-center justify-center font-bold text-lg mb-4">
                 ⛓
               </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Regular Task Bundler
+                Connected Task Bundles
               </h3>
               <p className="text-slate-600 text-sm">
-                Bundle different task types into cohesive packages where subtasks
-                are connected across stages with dependencies and synced progress.
+                Bring different task types together into organised task bundles.
+                Connect subtasks across stages, define dependencies, and keep
+                related work linked so that progress can be followed as a
+                complete activity.
               </p>
-            </div>  
+            </div>
             <Link
               to="/features"
               className="mt-6 text-sm font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
             >
-              See Task Bundler features &rarr;
+              See Connected Task Bundles &rarr;
             </Link>
           </div>
 
-          {/* Card 4: Plan and prioritize */}
+          {/* Card 4: Plan and Prioritise */}
           <div className="bg-gradient-to-br from-rose-50 to-white border border-rose-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
               <div className="w-10 h-10 rounded-sm bg-rose-100/80 text-rose-600 flex items-center justify-center font-bold text-lg mb-4">
                 📅
               </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Plan and prioritize
+                Plan and Prioritise
               </h3>
               <p className="text-slate-600 text-sm">
-                Use due dates, priorities, reminders, recurring routines, and
-                milestones to stay clear on what matters next.
+                Organise work using due dates, priorities, reminders, recurring
+                tasks, and milestones. Help individuals and teams understand
+                what needs attention and when.
               </p>
             </div>
             <Link
@@ -325,18 +421,19 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Card 5: Collaborate and approve */}
+          {/* Card 5: Collaborate and Approve */}
           <div className="bg-gradient-to-br from-purple-50 to-white border border-purple-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
               <div className="w-10 h-10 rounded-sm bg-purple-100/80 text-purple-600 flex items-center justify-center font-bold text-lg mb-4">
                 ✔
               </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Collaborate and approve
+                Collaborate and Approve
               </h3>
               <p className="text-slate-600 text-sm">
-                Assign owners, add comments, attach files, manage approvals, and
-                keep team responsibilities visible.
+                Assign tasks to team members, add comments, attach files, manage
+                approvals, and keep responsibilities visible throughout
+                execution.
               </p>
             </div>
             <Link
@@ -347,18 +444,19 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Card 6: Inquire, Collect & review */}
+          {/* Card 6: Inquire, Collect & Review */}
           <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-100/50 p-8 rounded-sm flex flex-col justify-between hover-lift shadow-sm">
             <div>
               <div className="w-10 h-10 rounded-sm bg-blue-100/80 text-blue-600 flex items-center justify-center font-bold text-lg mb-4">
                 ▥
               </div>
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-2">
-                Inquire, Collect & review
+                Inquire, Collect & Review
               </h3>
               <p className="text-slate-600 text-sm">
-                Inquire task status via WhatsApp, collect structured input with forms,
-                and review performance on live dashboards and reports.
+                Inquire about task status through WhatsApp, collect structured
+                information using forms, and review work through dashboards and
+                reports.
               </p>
             </div>
             <Link
@@ -391,8 +489,9 @@ export default function Home() {
                 Notes remember. Tasksetu follows up.
               </h3>
               <p className="text-indigo-300 text-sm leading-relaxed">
-                Notes are good for writing things down. Tasksetu helps you turn
-                those notes into due work, reminders, status, and completion.
+                Notes are useful for writing things down. Tasksetu helps turn
+                those notes and action items into tasks with due dates,
+                reminders, status tracking, and completion visibility.
               </p>
             </div>
             <div className="bg-indigo-900/30 border border-indigo-800/40 p-8 rounded-sm">
@@ -400,17 +499,20 @@ export default function Home() {
                 Spreadsheets list work. Tasksetu keeps it moving.
               </h3>
               <p className="text-indigo-300 text-sm leading-relaxed">
-                Rows can become stale quickly. Tasksetu gives tasks owners,
-                dates, priorities, recurring schedules, and visibility.
+                Spreadsheets can list activities, but keeping them updated and
+                following up manually can become difficult. Tasksetu helps
+                assign owners, set dates and priorities, manage recurring work,
+                and track progress.
               </p>
             </div>
             <div className="bg-indigo-900/30 border border-indigo-800/40 p-8 rounded-sm">
               <h3 className="font-outfit text-lg font-bold text-white mb-3">
-                WhatsApp creates tasks. Tasksetu tracks & inquires.
+                WhatsApp starts conversations. Tasksetu tracks the work.
               </h3>
               <p className="text-indigo-300 text-sm leading-relaxed">
-                Commitments often start in WhatsApp chats. Tasksetu turns messages into
-                actionable tasks and lets you inquire on task status directly in chat.
+                Many business commitments begin in WhatsApp chats. Tasksetu
+                helps turn messages into actionable tasks and lets users inquire
+                about task status directly through WhatsApp.
               </p>
             </div>
           </div>
@@ -424,8 +526,9 @@ export default function Home() {
             A simple flow for daily focus and long-term follow-through.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
-            Simple enough for personal task tracking, structured enough for
-            teams, and clear enough to make follow-through visible.
+            Tasksetu makes personal task tracking simple and gives teams the
+            structure they need as work becomes more complex. Capture work,
+            organise it, follow through, and review progress in one place.
           </p>
         </div>
 
@@ -435,25 +538,25 @@ export default function Home() {
               num: 1,
               title: "Capture",
               desc: "Quickly record tasks from WhatsApp messages, meetings, emails, calls, voice notes, or daily thoughts.",
-              sub: "Capture work straight from WhatsApp or web the instant it appears.",
+              sub: "Capture work directly through WhatsApp or the web application when it comes up.",
             },
             {
               num: 2,
               title: "Structure & Bundle",
-              desc: "Build processes with Process Builder, connect subtasks into task bundles, assign owners, due dates, and approvals.",
+              desc: "Use Process Builder to create repeatable processes. Connect subtasks into task bundles, assign owners, set due dates, and include approval steps where required.",
               sub: "Turn isolated to-dos into connected, multi-stage execution.",
             },
             {
               num: 3,
-              title: "Follow through",
-              desc: "Get instant WhatsApp task inquiries, reminders, overdue insights, comments, and dashboard status.",
-              sub: "Check task status without leaving chat or opening multiple tabs.",
+              title: "Follow Through",
+              desc: "Use reminders, WhatsApp task inquiries, overdue insights, comments, and dashboards to stay on top of work.",
+              sub: "Check task status and follow up without relying on scattered conversations or multiple spreadsheets.",
             },
             {
               num: 4,
               title: "Review",
-              desc: "Use reports, process audits, forms, and export-ready records to track completion and eliminate bottlenecks.",
-              sub: "Build a reliable system of record as work scales.",
+              desc: "Use reports, process records, forms, and export-ready information to review completion and identify bottlenecks.",
+              sub: "Build a clearer picture of how work is progressing across individuals and teams.",
             },
           ].map((step) => (
             <div
@@ -477,53 +580,83 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Practical Indian Work Scenarios */}
+      {/* Indian Business Use Cases */}
       <section className="bg-slate-50 py-20 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-outfit text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-              Designed for practical Indian work scenarios.
+              Task and Workflow Management Built for the Way Indian Businesses
+              Work
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Tasksetu is built for the everyday reality of working
-              professionals, managers, small businesses, and growing teams that
-              need clarity without unnecessary complexity.
+              From daily WhatsApp conversations to multi-step business
+              operations, Indian professionals and growing businesses need a
+              practical way to keep work organised. Tasksetu helps individuals,
+              managers, and teams bring tasks, follow-ups, and repeatable
+              processes together without unnecessary complexity.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                WhatsApp task creation & inquiries
+                WhatsApp Task Creation & Inquiries
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                In India, daily business runs on WhatsApp. Create tasks directly from
-                messages and check live task status, due work, and team updates without leaving chat.
+                WhatsApp is an important part of everyday business communication
+                in India. Tasksetu helps users create tasks directly from
+                WhatsApp messages and inquire about task status, pending work,
+                and updates through chat.
               </p>
             </div>
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                Process Builder & task bundles
+                Process Builder & Task Bundles
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Connect multi-step operations—from client onboarding to billing handoffs—with
-                standardized processes and interconnected subtasks across task types.
+                Many business activities involve multiple people, steps, and
+                approvals. Use Process Builder and connected task bundles to
+                structure activities such as client onboarding, internal
+                operations, project execution, and billing handoffs.
               </p>
             </div>
             <div className="bg-white p-8 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
               <h3 className="font-outfit text-lg font-bold text-slate-900 mb-3">
-                Manager accountability & follow-ups
+                Manager Accountability & Follow-ups
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Assign owners, manage approvals, track overdue work, and review
-                dashboards without endless phone calls or status-chasing meetings.
+                Assign responsibilities, manage approvals, track overdue work,
+                and review team progress through dashboards. Reduce the need for
+                repeated calls, messages, and manual status-chasing.
               </p>
             </div>
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-slate-200/70 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold">
+            <span className="text-slate-500">Practical guides:</span>
+            <Link
+              to="/blog/how-to-manage-team-tasks"
+              className="text-indigo-600 hover:text-teal-600 transition-colors"
+            >
+              How to Manage Team Tasks &rarr;
+            </Link>
+            <Link
+              to="/blog/manage-daily-business-operations"
+              className="text-indigo-600 hover:text-teal-600 transition-colors"
+            >
+              Managing Daily Small Business Operations &rarr;
+            </Link>
+            <Link
+              to="/usecases"
+              className="text-indigo-600 hover:text-teal-600 transition-colors"
+            >
+              Explore Use Cases &rarr;
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Trust Grid */}
+      {/* Platform Capabilities */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-br from-indigo-900 to-indigo-950 text-white rounded-sm p-8 lg:p-12 shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -532,23 +665,23 @@ export default function Home() {
                 Built for dependable everyday work.
               </h2>
               <p className="text-indigo-200 text-sm leading-relaxed">
-                Tasksetu is designed for work that needs clarity: private
-                personal tasks, team tasks, reminders, approvals, forms,
-                exports, roles, notifications, and reviewable history.
+                Tasksetu brings together the capabilities individuals and
+                growing teams need to organise tasks, manage workflows,
+                collaborate, and maintain visibility over everyday work.
               </p>
             </div>
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "Process builder & SOPs",
+                  "Process Builder and SOPs",
                   "Connected task bundles",
-                  "WhatsApp task & inquiry bot",
+                  "WhatsApp task creation and inquiry bot",
                   "Role-based access",
                   "Subtask dependency links",
-                  "Notifications & reminders",
-                  "Dashboards & reports",
-                  "Forms & approvals",
-                  "Email & WhatsApp capture",
+                  "Notifications and reminders",
+                  "Dashboards and reports",
+                  "Forms and approvals",
+                  "Email and WhatsApp task capture",
                   "Export-ready records",
                 ].map((item) => (
                   <div
@@ -567,28 +700,83 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Frequently Asked Questions */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="font-outfit text-3xl sm:text-4xl font-bold text-slate-900 mb-3">
+            Frequently Asked Questions About Task Management Software
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base">
+            Quick answers about Tasksetu, task tracking, WhatsApp capture, and
+            workflow automation for growing teams.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {HOME_FAQS.map((item, idx) => (
+            <details
+              key={idx}
+              className="bg-white border border-slate-200/70 rounded-sm p-5 hover:border-slate-300 transition-colors group cursor-pointer"
+            >
+              <summary className="font-outfit text-base font-bold text-slate-900 select-none flex items-center justify-between gap-4">
+                <h3 className="font-outfit text-base font-bold text-slate-900 m-0">
+                  {item.q}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="text-slate-400 group-hover:text-slate-600 text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-180"
+                >
+                  &darr;
+                </span>
+              </summary>
+              <p className="mt-3 text-slate-600 text-sm leading-relaxed">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* CTA Band */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-indigo-50 to-teal-50 border border-indigo-100/40 rounded-sm p-8 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl text-center lg:text-left">
-            <h2 className="font-outfit text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+          <div className="max-w-2xl text-center lg:text-left space-y-3">
+            <h2 className="font-outfit text-2xl sm:text-3xl font-bold text-slate-900">
               Start with your own task list. Grow into team accountability.
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Open Tasksetu to capture your first task, organize your day, and
-              add team workflows, approvals, forms, dashboards, and reporting
-              whenever your work needs more structure.
+              Bring your daily tasks, follow-ups, and team activities into one
+              organised platform. Start by managing your own work, then add team
+              workflows, approvals, forms, dashboards, and reporting as your
+              business grows.
             </p>
+            <div className="pt-2 space-y-0.5">
+              <p className="font-outfit text-sm font-bold text-indigo-900">
+                Tasksetu – Plan. Execute. Optimize.
+              </p>
+              <p className="text-xs text-slate-500">
+                Simple task, follow-up, and accountability management for
+                growing teams.
+              </p>
+            </div>
           </div>
-          <div className="flex-shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
             <a
-              href="https://tasksetu.app/login"
+              href="https://tasksetu.app/register"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCta("start_free_click", "home_footer_cta")}
               className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl hover:translate-y-[-1px] transition-all duration-200"
             >
-              Open Tasksetu
+              Start Free
             </a>
+            <Link
+              to="/contact"
+              onClick={() => trackCta("book_demo_click", "home_footer_cta")}
+              className="inline-flex items-center justify-center h-8 px-4 text-xs font-bold text-indigo-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-sm shadow-sm hover:shadow hover:translate-y-[-1px] transition-all duration-200"
+            >
+              Book a Demo
+            </Link>
           </div>
         </div>
       </section>

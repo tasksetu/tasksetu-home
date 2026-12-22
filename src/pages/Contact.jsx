@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
+import ReactGA from 'react-ga4';
 
 const getApiBaseUrl = () => {
   const envUrl = import.meta.env.VITE_API_BASE_URL?.trim();
@@ -110,6 +111,11 @@ export default function Contact() {
   const contactMutation = useMutation({
     mutationFn: submitContactInquiry,
     onSuccess: (res, variables) => {
+      ReactGA.event({
+        category: 'Contact',
+        action: 'contact_form_submit',
+        label: variables.topic,
+      });
       setSubmitError('');
       setSubmittedData(res?.data || variables);
     },
