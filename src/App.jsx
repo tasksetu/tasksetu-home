@@ -19,6 +19,10 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import TaskTracking from './pages/TaskTracking';
+import WorkflowManagement from './pages/WorkflowManagement';
+import EmployeeManagement from './pages/EmployeeManagement';
+import TeamManagement from './pages/TeamManagement';
 
 // Initialize Google Analytics
 ReactGA.initialize('G-BF7T9BVYMT');
@@ -61,6 +65,10 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/task-tracking-application" element={<TaskTracking />} />
+            <Route path="/workflow-management-software" element={<WorkflowManagement />} />
+            <Route path="/employee-task-management-software" element={<EmployeeManagement />} />
+            <Route path="/team-task-management-software" element={<TeamManagement />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Layout>

@@ -30,16 +30,6 @@ const SUBMENU_ICONS = {
       />
     </svg>
   ),
-  contact: (
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" aria-hidden="true">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M20 12.25a7.25 7.25 0 01-7.25 7.25c-.97 0-1.894-.19-2.74-.536L4.5 20l1.036-4.51A7.213 7.213 0 014.5 12.25 7.25 7.25 0 0111.75 5h1A7.25 7.25 0 0120 12.25z"
-      />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 11.25h7M8.5 14.25h4.5" />
-    </svg>
-  ),
 };
 
 const NAV_LINKS = [
@@ -66,12 +56,6 @@ const NAV_LINKS = [
         icon: "insights",
         iconBg: "bg-emerald-50 text-emerald-600",
       },
-    ],
-  },
-  {
-    name: "Company",
-    align: "right",
-    dropdown: [
       {
         name: "About Us",
         description: "Get to know TaskSetu",
@@ -79,15 +63,9 @@ const NAV_LINKS = [
         icon: "about",
         iconBg: "bg-indigo-50 text-indigo-600",
       },
-      {
-        name: "Contact Us",
-        description: "Talk to our team",
-        path: "/contact",
-        icon: "contact",
-        iconBg: "bg-emerald-50 text-emerald-600",
-      },
     ],
   },
+  { name: "Contact Us", path: "/contact" },
 ];
 
 export default function Header() {

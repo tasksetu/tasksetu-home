@@ -122,8 +122,8 @@ export default function Home() {
 
               {/* Trust Points */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
-                <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
                     Capture Fast
                   </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
@@ -131,8 +131,8 @@ export default function Home() {
                     or your own thoughts.
                   </p>
                 </div>
-                <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
                     Follow Up
                   </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">
@@ -140,8 +140,8 @@ export default function Home() {
                     task ownership.
                   </p>
                 </div>
-                <div className="bg-white/80 backdrop-blur-md p-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md transition-shadow border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
+                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
                     Workflows & Bundles
                   </h2>
                   <p className="text-xs text-slate-500 leading-relaxed text-left">

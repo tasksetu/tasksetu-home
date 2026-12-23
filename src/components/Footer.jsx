@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
           {/* Logo and About */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-3 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5 font-outfit text-xl font-bold tracking-tight text-white">
               <span className="inline-flex w-8 h-8 rounded-sm bg-gradient-to-br from-indigo-500 to-teal-400 text-white items-center justify-center text-xs font-black">
                 TS
@@ -28,9 +28,9 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-3">
             <p className="text-sm font-semibold text-slate-200 tracking-wider uppercase mb-4">Navigation</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col items-start gap-2.5 text-sm">
                 <Link to="/features" onClick={() => handleSameRouteScroll('/features')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Features</Link>
                 <Link to="/usecases" onClick={() => handleSameRouteScroll('/usecases')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Use cases</Link>
@@ -41,11 +41,20 @@ export default function Footer() {
                 <Link to="/pricing" onClick={() => handleSameRouteScroll('/pricing')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Pricing</Link>
                 <Link to="/about" onClick={() => handleSameRouteScroll('/about')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">About</Link>
                 <Link to="/contact" onClick={() => handleSameRouteScroll('/contact')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Contact Us</Link>
-              </div>
-              <div className="flex flex-col items-start gap-2.5 text-sm col-span-2 sm:col-span-1">
                 <a href="https://tasksetu.app/register" className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Register</a>
                 <a href="https://tasksetu.app/login" className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Login</a>
               </div>
+            </div>
+          </div>
+
+          {/* Solutions */}
+          <div className="md:col-span-3">
+            <p className="text-sm font-semibold text-slate-200 tracking-wider uppercase mb-4">Solutions</p>
+            <div className="flex flex-col items-start gap-2.5 text-sm">
+              <Link to="/task-tracking-application/" onClick={() => handleSameRouteScroll('/task-tracking-application/')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Task Tracking</Link>
+              <Link to="/workflow-management-software/" onClick={() => handleSameRouteScroll('/workflow-management-software/')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Workflow Management</Link>
+              <Link to="/employee-task-management-software/" onClick={() => handleSameRouteScroll('/employee-task-management-software/')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Employee Management</Link>
+              <Link to="/team-task-management-software/" onClick={() => handleSameRouteScroll('/team-task-management-software/')} className="relative pb-0.5 hover:text-white transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-indigo-500 after:transition-all after:duration-300 hover:after:w-full">Team Management</Link>
             </div>
           </div>
 
