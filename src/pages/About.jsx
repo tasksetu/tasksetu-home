@@ -175,7 +175,7 @@ export default function About() {
                 Working professionals
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                For people who need to manage daily tasks, reminders, recurring activities,  and personal follow-ups in one place.
+                For people who need to manage daily tasks, reminders, recurring activities, and personal follow-ups in one place.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
