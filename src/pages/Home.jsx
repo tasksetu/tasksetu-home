@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ReactGA from "react-ga4";
 
@@ -37,6 +37,9 @@ const HOME_FAQS = [
   },
 ];
 
+const HERO_VIDEO_SRC = "/assets/Task-Setu-Task-Management.mp4";
+const HERO_VIDEO_POSTER = "/assets/tasksetu-dashboard.png";
+
 const trackCta = (action, label) => {
   ReactGA.event({
     category: "CTA",
@@ -46,6 +49,13 @@ const trackCta = (action, label) => {
 };
 
 export default function Home() {
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [playVideo, setPlayVideo] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return true;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
   useEffect(() => {
     const faqSchema = {
       "@context": "https://schema.org",
@@ -78,12 +88,14 @@ export default function Home() {
         {/* Background Blur Glow */}
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-indigo-300/20 to-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Column: Eyebrow, H1, description, CTA buttons, and Trust points */}
-            <div className="lg:col-span-7 space-y-6">
-              <p className="inline-flex items-center px-3 py-1 rounded-sm bg-indigo-50 border border-indigo-100 font-outfit text-xs sm:text-sm font-bold text-indigo-700 tracking-wide text-left">
-                Turn scattered work into clear follow-through.
-              </p>
+          <div className="mb-6">
+            <p className="inline-flex items-center px-3 py-1 rounded-sm bg-indigo-50 border border-indigo-100 font-outfit text-xs sm:text-sm font-bold text-indigo-700 tracking-wide text-left">
+              Turn scattered work into clear follow-through.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: H1, description, and CTA buttons */}
+            <div className="lg:col-span-6 space-y-6">
               <h1
                 style={{ lineHeight: "1.1" }}
                 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-relaxed text-left"
@@ -119,41 +131,10 @@ export default function Home() {
                   Book a Demo
                 </Link>
               </div>
-
-              {/* Trust Points */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
-                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
-                    Capture Fast
-                  </h2>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Create tasks from WhatsApp, meetings, calls, emails, chats,
-                    or your own thoughts.
-                  </p>
-                </div>
-                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
-                    Follow Up
-                  </h2>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Manage due dates, reminders, priorities, overdue work, and
-                    task ownership.
-                  </p>
-                </div>
-                <div className="bg-white/80 backdrop-blur-md px-3.5 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
-                    Workflows & Bundles
-                  </h2>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Build repeatable processes, connect subtasks, manage
-                    approvals, and review progress.
-                  </p>
-                </div>
-              </div>
             </div>
 
             {/* Right Column: Laptop Preview Mockup */}
-            <div className="lg:col-span-5 relative min-h-[400px] flex flex-col justify-start lg:pt-16">
+            <div className="lg:col-span-6 relative">
               <div className="bg-slate-900 rounded-sm p-2 shadow-2xl border border-slate-800">
                 {/* Browser top bar */}
                 <div className="flex items-center gap-1.5 px-3 pb-2 border-b border-slate-800 text-[10px] text-slate-500">
@@ -162,24 +143,89 @@ export default function Home() {
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span className="ml-2 font-bold">Dashboard</span>
                 </div>
-                {/* Screenshot Frame */}
-                <div className="relative overflow-hidden rounded-sm bg-slate-950 min-h-[250px]">
+                {/* Video Frame */}
+                <div className="relative overflow-hidden rounded-sm bg-slate-950 aspect-video">
                   <img
-                    src="/assets/tasksetu-dashboard.png"
+                    src={HERO_VIDEO_POSTER}
                     alt="Tasksetu dashboard showing execution tiles, notifications, and task follow-ups"
-                    className="w-full h-auto block"
+                    className="w-full h-full object-contain block"
                     onError={(e) => {
                       e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "flex";
                     }}
                   />
-                  <div className="hidden absolute inset-0 flex items-center justify-center p-6 text-center bg-slate-900 text-slate-400">
-                    <strong className="text-white text-sm">
-                      Dashboard Preview
-                    </strong>
-                  </div>
+                  {!videoFailed && playVideo && (
+                    <video
+                      src={HERO_VIDEO_SRC}
+                      poster={HERO_VIDEO_POSTER}
+                      aria-label="Tasksetu dashboard and task management preview video"
+                      className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
+                        isVideoLoaded ? "opacity-100" : "opacity-0"
+                      }`}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      onLoadedData={() => setIsVideoLoaded(true)}
+                      onCanPlay={() => setIsVideoLoaded(true)}
+                      onError={() => setVideoFailed(true)}
+                    />
+                  )}
+                  {!videoFailed && !playVideo && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackCta("hero_video_play", "home_hero");
+                        setPlayVideo(true);
+                      }}
+                      aria-label="Play Tasksetu dashboard video"
+                      className="absolute inset-0 flex items-center justify-center bg-slate-950/35 hover:bg-slate-950/45 transition-colors cursor-pointer group"
+                    >
+                      <span className="w-14 h-14 rounded-full bg-indigo-600/95 group-hover:bg-indigo-600 group-hover:scale-105 text-white flex items-center justify-center shadow-xl transition-all duration-200">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="w-6 h-6 ml-0.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Trust Points */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10">
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Capture Fast
+              </h2>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                Create tasks from WhatsApp, meetings, calls, emails, chats,
+                or your own thoughts.
+              </p>
+            </div>
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Follow Up
+              </h2>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                Manage due dates, reminders, priorities, overdue work, and
+                task ownership.
+              </p>
+            </div>
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h2 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Workflows & Bundles
+              </h2>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                Build repeatable processes, connect subtasks, manage
+                approvals, and review progress.
+              </p>
             </div>
           </div>
         </div>

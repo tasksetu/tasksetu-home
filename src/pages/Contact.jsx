@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import ReactGA from 'react-ga4';
+import usePageMeta from '../hooks/usePageMeta';
 
 const getApiBaseUrl = () => {
   const envUrl = import.meta.env.VITE_API_BASE_URL?.trim();
@@ -101,6 +102,13 @@ const INITIAL_FORM = {
 };
 
 export default function Contact() {
+  usePageMeta({
+    title: 'Contact Us – Get in Touch with TaskSetu',
+    description:
+      'Contact TaskSetu for product enquiries, pricing questions, onboarding guidance and support. Get in touch with our team and find the help you need.',
+    canonicalPath: '/contact',
+  });
+
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');

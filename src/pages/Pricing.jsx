@@ -1,7 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Pricing() {
+  usePageMeta({
+    title: "Price for TaskSetu | Plans & Pricing",
+    description:
+      "Find the price for TaskSetu and compare available plans, features and pricing options for individuals and teams. Choose a plan that fits your work needs.",
+    canonicalPath: "/pricing",
+  });
+
   const plans = [
     {
       name: "Free",

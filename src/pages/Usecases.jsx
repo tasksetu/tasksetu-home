@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Usecases() {
+  usePageMeta({
+    title: "Use Case of TaskSetu | Business Workflow Examples",
+    description:
+      "Explore the use case of TaskSetu for WhatsApp task creation, client onboarding, vendor approvals, team follow-ups and streamlined business workflows.",
+    canonicalPath: "/usecases",
+  });
+
   const [activeChannel, setActiveChannel] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
   const scenarios = [

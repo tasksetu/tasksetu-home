@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Features() {
+  usePageMeta({
+    title: "Features of TaskSetu | Tasks, Automation & More",
+    description:
+      "Explore the features of TaskSetu, including WhatsApp task creation, workflow automation, recurring tasks, approvals, custom forms and team progress tracking.",
+    canonicalPath: "/features",
+  });
+
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const features = [
@@ -330,8 +338,9 @@ export default function Features() {
         {/* Background Blur Glow */}
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-indigo-300/20 to-teal-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: H1, description, and CTA buttons */}
+            <div className="lg:col-span-6 space-y-6">
               <h1
                 style={{ lineHeight: "1.1" }}
                 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-snug text-left"
@@ -353,70 +362,29 @@ export default function Features() {
                   href="https://tasksetu.app/register"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl transition-all duration-200 items-center justify-center"
+                  className="inline-flex h-8 px-4 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-sm shadow-lg shadow-indigo-100 hover:shadow-xl hover:translate-y-[-1px] transition-all duration-200 items-center justify-center"
                 >
                   Get started
                 </a>
                 <button
                   onClick={() => handleScrollToSection("feature-list")}
-                  className="inline-flex h-8 px-4 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-sm shadow-sm transition-all duration-200 items-center justify-center"
+                  className="inline-flex h-8 px-4 text-xs font-bold text-indigo-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-sm shadow-sm hover:shadow hover:translate-y-[-1px] transition-all duration-200 items-center justify-center"
                 >
                   View all features
                 </button>
               </div>
-
-              {/* Intro list */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
-                <div className="bg-white/80 p-5 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Capture work
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    WhatsApp tasks, quick tasks, regular tasks, and email-to-task.
-                  </p>
-                </div>
-                <div className="bg-white/80 p-5 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Move work
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    Process builder, connected task bundles, subtasks, approvals, and forms.
-                  </p>
-                </div>
-                <div className="bg-white/80 p-5 rounded-sm border border-slate-100 shadow-sm border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
-                  <h3 className="font-outfit text-sm font-bold text-indigo-600 uppercase tracking-wider mb-1.5 text-left">
-                    Review work
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed text-left">
-                    WhatsApp task inquiries, live dashboards, reports, and accountability.
-                  </p>
-                </div>
-              </div>
-
-              {/* Plan notice */}
-              <div className="bg-gradient-to-r from-indigo-50/50 to-teal-50/50 border border-indigo-100/40 p-5 rounded-sm text-xs text-slate-600 leading-relaxed text-left">
-                <strong className="text-slate-900 block font-bold mb-1 text-left">
-                  Feature availability depends on your plan.
-                </strong>
-                Tasksetu supports individual and organization usage. The
-                features you can access, monthly usage caps, storage limits,
-                file-size limits, and advanced controls depend on the selected
-                plan. The pricing page explains plan-wise availability and
-                limits.
-              </div>
             </div>
 
-            {/* Collage Window Graphic */}
-            <div className="lg:col-span-5 relative min-h-[400px] flex flex-col gap-6 justify-start lg:pt-16">
-              {/* Main dashboard view */}
-              <div className="bg-slate-900 rounded-sm p-2 shadow-xl border border-slate-800">
+            {/* Right Column: Dashboard Preview Mockup */}
+            <div className="lg:col-span-6 relative">
+              <div className="bg-slate-900 rounded-sm p-2 shadow-2xl border border-slate-800">
                 <div className="flex items-center gap-1.5 px-3 pb-2 border-b border-slate-800 text-[10px] text-slate-500">
                   <span className="w-2 h-2 rounded-full bg-rose-500"></span>
                   <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span className="ml-2 font-bold">Dashboard</span>
                 </div>
-                <div className="relative overflow-hidden rounded-sm bg-slate-950 min-h-[250px]">
+                <div className="relative overflow-hidden rounded-sm bg-slate-950">
                   <img
                     src="/assets/tasksetu-dashboard.png"
                     alt="Tasksetu Dashboard"
@@ -434,6 +402,46 @@ export default function Features() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Intro list */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10">
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h3 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Capture work
+              </h3>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                WhatsApp tasks, quick tasks, regular tasks, and email-to-task.
+              </p>
+            </div>
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h3 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Move work
+              </h3>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                Process builder, connected task bundles, subtasks, approvals, and forms.
+              </p>
+            </div>
+            <div className="bg-white/80 backdrop-blur-md px-4 py-5 rounded-sm border border-slate-100 shadow-sm hover:shadow-md border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
+              <h3 className="font-outfit text-xs font-bold text-indigo-600 uppercase tracking-wide leading-5 mb-1.5 text-left">
+                Review work
+              </h3>
+              <p className="text-xs text-slate-500 leading-relaxed text-left">
+                WhatsApp task inquiries, live dashboards, reports, and accountability.
+              </p>
+            </div>
+          </div>
+
+          {/* Plan notice */}
+          <div className="mt-4 bg-gradient-to-r from-indigo-50/50 to-teal-50/50 border border-indigo-100/40 p-5 rounded-sm text-xs text-slate-600 leading-relaxed text-left">
+            <strong className="text-slate-900 block font-bold mb-1 text-left">
+              Feature availability depends on your plan.
+            </strong>
+            Tasksetu supports individual and organization usage. The
+            features you can access, monthly usage caps, storage limits,
+            file-size limits, and advanced controls depend on the selected
+            plan. The pricing page explains plan-wise availability and
+            limits.
           </div>
         </div>
       </section>

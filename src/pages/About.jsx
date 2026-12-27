@@ -1,7 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function About() {
+  usePageMeta({
+    title: "About Us | TaskSetu Story & Mission",
+    description:
+      "Learn about TaskSetu, our mission and vision, and how we help individuals and teams organize daily work, manage follow-ups and improve accountability.",
+    canonicalPath: "/about",
+  });
+
   return (
     <div className="space-y-20 pb-20">
       {/* Hero Section */}
@@ -108,7 +116,7 @@ export default function About() {
               design visual processes, bundle connected subtasks across task types, track progress,
               manage recurring routines, and stay on top of follow-ups.
             </p>
-          </div>
+          </div> 
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-sm border border-slate-200/60 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">
@@ -167,8 +175,7 @@ export default function About() {
                 Working professionals
               </h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                For people who need to manage daily tasks, reminders, recurring
-                activities, and personal follow-ups in one place.
+                For people who need to manage daily tasks, reminders, recurring activities,  and personal follow-ups in one place.
               </p>
             </div>
             <div className="bg-white p-6 rounded-sm border border-slate-100 shadow-xs border-l-4 border-l-indigo-600 hover:border-l-teal-500 transition-all duration-300">

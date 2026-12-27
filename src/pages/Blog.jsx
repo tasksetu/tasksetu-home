@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '../data/blogPosts';
+import usePageMeta from '../hooks/usePageMeta';
 
 const formatPostDate = (post) => {
   if (post.datePublished) {
@@ -17,26 +18,12 @@ const formatPostDate = (post) => {
 };
 
 export default function Blog() {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = 'TaskSetu Blog | Task Management, Tracking & Team Productivity Guides';
-
-    const descMeta = document.querySelector('meta[name="description"]');
-    const prevDesc = descMeta?.getAttribute('content');
-    if (descMeta) {
-      descMeta.setAttribute(
-        'content',
-        'Practical guides on team task management, progress tracking, follow-ups, approvals, recurring workflows and accountability from the TaskSetu team.'
-      );
-    }
-
-    return () => {
-      document.title = prevTitle;
-      if (descMeta && prevDesc !== null && prevDesc !== undefined) {
-        descMeta.setAttribute('content', prevDesc);
-      }
-    };
-  }, []);
+  usePageMeta({
+    title: 'Blog | TaskSetu – Work & Productivity Insights',
+    description:
+      'Explore the TaskSetu blog for insights on workplace productivity, psychology of work, work habits, decision-making and improving everyday performance.',
+    canonicalPath: '/blog',
+  });
 
   // Only show full articles (exclude empty category index entries)
   const actualPosts = blogPosts.filter((p) => p.sections && p.sections.length > 0);

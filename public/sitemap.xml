@@ -2,17 +2,117 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.tasksetu.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/features</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/usecases</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/pricing</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/blog</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight/thepsychologyofwork</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/about</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/contact</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/blog/how-to-manage-team-tasks</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/blog/manage-daily-business-operations</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.tasksetu.com/task-tracking-application/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.tasksetu.com/workflow-management-software/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.tasksetu.com/employee-task-management-software/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.tasksetu.com/team-task-management-software/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/terms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight/thepsychologyofwork/not-bad-at-managing-work</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight/thepsychologyofwork/deciding-where-to-begin</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight/thepsychologyofwork/ill-do-it-later</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/insight/thepsychologyofwork/why-we-wait-for-a-follow-up</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/usecases/stop-managing-tasks-across-email-whatsapp-excel-notes</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.tasksetu.com/blog/approval-tasks-reduce-follow-up-chaos</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
