@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import ReactGA from 'react-ga4';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Features from './pages/Features';
@@ -24,27 +23,12 @@ import WorkflowManagement from './pages/WorkflowManagement';
 import EmployeeManagement from './pages/EmployeeManagement';
 import TeamManagement from './pages/TeamManagement';
 
-// Initialize Google Analytics
-ReactGA.initialize('G-BF7T9BVYMT');
-
-// Track pageviews on route change
-function AnalyticsTracker() {
-  const location = useLocation();
-
-  useEffect(() => {
-    ReactGA.send({ hitType: 'pageview', page: location.pathname + location.search });
-  }, [location]);
-
-  return null;
-}
-
 const queryClient = new QueryClient();
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router>
-        <AnalyticsTracker />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
