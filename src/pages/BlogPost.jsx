@@ -58,6 +58,63 @@ function renderInlineText(text) {
   return parts.length > 0 ? parts : text;
 }
 
+function renderTable(table) {
+  if (!table || !table.headers || !table.rows) return null;
+  return (
+    <div className="pt-2 overflow-x-auto">
+      <table className="w-full border-collapse border border-slate-200 text-left text-sm">
+        <thead className="bg-slate-50">
+          <tr>
+            {table.headers.map((header) => (
+              <th
+                key={header}
+                className="border border-slate-200 px-3.5 py-2.5 font-outfit font-bold text-slate-900 whitespace-nowrap"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, rIdx) => (
+            <tr key={rIdx} className={rIdx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}>
+              {row.map((cell, cIdx) => (
+                <td
+                  key={cIdx}
+                  className="border border-slate-200 px-3.5 py-2.5 text-slate-600 leading-relaxed"
+                >
+                  {renderInlineText(cell)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function renderFigure(img, key) {
+  if (!img) return null;
+  return (
+    <figure key={key} className="pt-4 space-y-2">
+      <div className="rounded-sm border border-slate-200 overflow-hidden bg-slate-50 shadow-sm">
+        <img
+          src={img.src}
+          alt={img.alt}
+          loading="lazy"
+          className="w-full h-auto block"
+        />
+      </div>
+      {img.caption && (
+        <figcaption className="text-xs text-slate-500 text-center">
+          {img.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 export default function BlogPost() {
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.slug === slug);
@@ -249,9 +306,26 @@ export default function BlogPost() {
           <div className={hasToc ? 'lg:col-span-8 space-y-8' : 'lg:col-span-8 lg:col-start-3 space-y-8'}>
             <article className="bg-white border border-slate-200/70 rounded-sm shadow-xs border-l-4 border-l-indigo-600 p-6 sm:p-10 lg:p-12 space-y-10">
               {/* Intro / Lead */}
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-                {renderInlineText(post.lead)}
-              </p>
+              {post.leadParagraphs && post.leadParagraphs.length > 0 ? (
+                <div className="space-y-4">
+                  {post.leadParagraphs.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className={
+                        idx === 0
+                          ? 'text-base sm:text-lg text-slate-700 leading-relaxed font-medium'
+                          : 'text-slate-600 text-base sm:text-[17px] leading-relaxed'
+                      }
+                    >
+                      {renderInlineText(para)}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
+                  {renderInlineText(post.lead)}
+                </p>
+              )}
 
               {/* Sections */}
               {sections.map((section, index) => {
@@ -295,23 +369,67 @@ export default function BlogPost() {
                       </ul>
                     )}
 
-                    {section.image && (
-                      <figure className="pt-4 space-y-2">
-                        <div className="rounded-sm border border-slate-200 overflow-hidden bg-slate-50 shadow-sm">
-                          <img
-                            src={section.image.src}
-                            alt={section.image.alt}
-                            loading="lazy"
-                            className="w-full h-auto block"
-                          />
-                        </div>
-                        {section.image.caption && (
-                          <figcaption className="text-xs text-slate-500 text-center">
-                            {section.image.caption}
-                          </figcaption>
-                        )}
-                      </figure>
+                    {section.table && renderTable(section.table)}
+
+                    {section.subsections && section.subsections.length > 0 && (
+                      <div className="space-y-6 pt-2">
+                        {section.subsections.map((sub, subIdx) => (
+                          <div key={subIdx} className="space-y-3">
+                            <h3 className="font-outfit text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                              {sub.heading}
+                            </h3>
+                            {sub.paragraphs &&
+                              sub.paragraphs.map((para, pIdx) => (
+                                <p
+                                  key={pIdx}
+                                  className="text-slate-600 text-base sm:text-[17px] leading-relaxed"
+                                >
+                                  {renderInlineText(para)}
+                                </p>
+                              ))}
+                            {sub.bullets && sub.bullets.length > 0 && (
+                              <ul className="space-y-2 pt-1 pl-1">
+                                {sub.bullets.map((item, bIdx) => (
+                                  <li
+                                    key={bIdx}
+                                    className="flex items-start gap-3 text-slate-600 text-base leading-relaxed"
+                                  >
+                                    <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0" />
+                                    <span>{renderInlineText(item)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {sub.table && renderTable(sub.table)}
+                            {sub.trailingParagraphs &&
+                              sub.trailingParagraphs.map((para, pIdx) => (
+                                <p
+                                  key={pIdx}
+                                  className="text-slate-600 text-base sm:text-[17px] leading-relaxed"
+                                >
+                                  {renderInlineText(para)}
+                                </p>
+                              ))}
+                            {sub.image && renderFigure(sub.image, `sub-img-${subIdx}`)}
+                          </div>
+                        ))}
+                      </div>
                     )}
+
+                    {section.image && renderFigure(section.image, 'section-img')}
+
+                    {section.images &&
+                      section.images.map((img, iIdx) => renderFigure(img, `section-img-${iIdx}`))}
+
+                    {section.trailingParagraphs &&
+                      section.trailingParagraphs.map((para, pIdx) => (
+                        <p
+                          key={pIdx}
+                          className="text-slate-600 text-base sm:text-[17px] leading-relaxed"
+                        >
+                          {renderInlineText(para)}
+                        </p>
+                      ))}
 
                     {section.callout && (
                       <div className="mt-4 bg-gradient-to-br from-indigo-50 to-teal-50/60 border border-indigo-200/70 rounded-sm p-6 space-y-3">
